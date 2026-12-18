@@ -17,7 +17,8 @@ class PageShellTests(unittest.TestCase):
         document = shell("/music/core-override/used-to-be-easy/", record["title"], record["description"], record["kind"], record["og_type"])
         self.assertIn('property="og:type" content="music.song"', document)
         self.assertIn('data-page-kind="track"', document)
-        self.assertIn("synchronized lyrics", document)
+        self.assertIn("track 1 from Core Override", document)
+        self.assertNotIn("synchronized lyrics", document)
 
     def test_description_and_title_are_escaped(self):
         document = shell("/example/", 'A <Title>', 'Systems & "stories"')

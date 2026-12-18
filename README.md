@@ -60,6 +60,13 @@ Manual themes, years, statuses, and relationships belong in `metadata/music.json
 
 LRC parsing supports metadata, multiple timestamps per line, and the standard millisecond `offset` tag. Timestamped lyrics follow the native audio player, highlight the active line, keep it visible, and let a visitor seek by selecting a line without forcing playback. Files without timestamps remain a simple plain-text lyric view. Audio never autoplays.
 
+### Local lyric authoring and media staging
+
+1. Keep the original lyric sources backed up separately. Place them in `lyrics-src/<album-slug>/<track-stem>.txt`, using the stems from `tracks.json`. Run `python3 tools/extract_lyrics.py` to create the editable line-by-line inputs in `lyrics-clean/`. The one-time migration script in `scripts/organize_music_media.py` is for the original drop folders and moves those files into this layout.
+2. Optionally install `faster-whisper` and `soundfile` in `tools/.venv`, then run `tools/.venv/bin/python tools/auto_time_lyrics.py --album <album-slug>`. Review the generated timings against the audio because unmatched lines are estimated.
+3. Run `python3 tools/tap_sync.py` and open the printed loopback address. Select a track, play its audio, and tap Space at each line start. Existing final timings or a draft load when their text matches the cleaned source. Save writes the final `.lrc` under `assets/music/` and estimates any untapped lines between known timings. For a draft already reviewed separately, `python3 tools/auto_time_lyrics.py --promote --album <album-slug> --stem <track-stem>` copies that one draft if no final file exists.
+4. Preview the media set with `python3 tools/stage_deploy.py --dry-run`. Run it without `--dry-run` to stage media locally. Use `--album <album-slug>` to select an album and `--require-lyrics` when every selected track must include a final lyric file. By default, missing lyrics produce warnings. The tool writes `deploy-staging/MANIFEST.txt` for the selected files. Verify it from the staging directory with `sha256sum -c MANIFEST.txt` and use the listed paths for the manual upload.
+
 ## Markdown knowledge base
 
 Write source documents in:

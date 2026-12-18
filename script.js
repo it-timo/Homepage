@@ -265,7 +265,6 @@ function updateDocumentMetadata(data) {
     'meta[name="description"]': description,
     'meta[property="og:title"]': fullTitle,
     'meta[property="og:description"]': description,
-    'meta[property="og:url"]': window.location.href.split('#')[0],
     'meta[name="twitter:title"]': fullTitle,
     'meta[name="twitter:description"]': description,
   };
@@ -273,7 +272,6 @@ function updateDocumentMetadata(data) {
     const element = document.querySelector(selector);
     if (element) element.setAttribute('content', content);
   }
-  document.querySelector('link[rel="canonical"]')?.setAttribute('href', window.location.href.split('#')[0]);
 }
 
 function parseLrc(source) {

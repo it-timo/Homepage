@@ -21,8 +21,8 @@
       "cover_path": "/assets/music/artifacts-of-resilience/album_cover.png",
       "track_source": "tracks.json",
       "track_count": 13,
-      "total_runtime_seconds": null,
-      "total_runtime": null,
+      "total_runtime_seconds": 3372.08,
+      "total_runtime": "56:12",
       "tracks": [
         {
           "track": 1,
@@ -32,9 +32,9 @@
           "audio": "/assets/music/artifacts-of-resilience/01_I_Still_Look.flac",
           "cover": "/assets/music/artifacts-of-resilience/01_I_Still_Look.png",
           "lyrics": "/assets/music/artifacts-of-resilience/01_I_Still_Look.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 257.8,
+          "duration": "4:18",
+          "media_deployed_externally": false,
           "previous": null,
           "next": {
             "title": "No Echo",
@@ -66,9 +66,9 @@
           "audio": "/assets/music/artifacts-of-resilience/02_No_Echo.flac",
           "cover": "/assets/music/artifacts-of-resilience/02_No_Echo.png",
           "lyrics": "/assets/music/artifacts-of-resilience/02_No_Echo.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 226.16,
+          "duration": "3:46",
+          "media_deployed_externally": false,
           "previous": {
             "title": "I Still Look",
             "path": "/music/artifacts-of-resilience/i-still-look/"
@@ -103,9 +103,9 @@
           "audio": "/assets/music/artifacts-of-resilience/03_Nineteen_And_Nowhere.flac",
           "cover": "/assets/music/artifacts-of-resilience/03_Nineteen_And_Nowhere.png",
           "lyrics": "/assets/music/artifacts-of-resilience/03_Nineteen_And_Nowhere.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 269.92,
+          "duration": "4:30",
+          "media_deployed_externally": false,
           "previous": {
             "title": "No Echo",
             "path": "/music/artifacts-of-resilience/no-echo/"
@@ -140,9 +140,9 @@
           "audio": "/assets/music/artifacts-of-resilience/04_What_Family_Means.flac",
           "cover": "/assets/music/artifacts-of-resilience/04_What_Family_Means.png",
           "lyrics": "/assets/music/artifacts-of-resilience/04_What_Family_Means.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 279.6,
+          "duration": "4:40",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Nineteen And Nowhere",
             "path": "/music/artifacts-of-resilience/nineteen-and-nowhere/"
@@ -177,9 +177,9 @@
           "audio": "/assets/music/artifacts-of-resilience/05_No_Room.flac",
           "cover": "/assets/music/artifacts-of-resilience/05_No_Room.png",
           "lyrics": "/assets/music/artifacts-of-resilience/05_No_Room.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 234.48,
+          "duration": "3:54",
+          "media_deployed_externally": false,
           "previous": {
             "title": "What Family Means",
             "path": "/music/artifacts-of-resilience/what-family-means/"
@@ -214,9 +214,9 @@
           "audio": "/assets/music/artifacts-of-resilience/06_Where_It_Lands.flac",
           "cover": "/assets/music/artifacts-of-resilience/06_Where_It_Lands.png",
           "lyrics": "/assets/music/artifacts-of-resilience/06_Where_It_Lands.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 285.68,
+          "duration": "4:46",
+          "media_deployed_externally": false,
           "previous": {
             "title": "No Room",
             "path": "/music/artifacts-of-resilience/no-room/"
@@ -251,9 +251,9 @@
           "audio": "/assets/music/artifacts-of-resilience/07_Late_Bloom.flac",
           "cover": "/assets/music/artifacts-of-resilience/07_Late_Bloom.png",
           "lyrics": "/assets/music/artifacts-of-resilience/07_Late_Bloom.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 269.4,
+          "duration": "4:29",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Where It Lands",
             "path": "/music/artifacts-of-resilience/where-it-lands/"
@@ -288,9 +288,9 @@
           "audio": "/assets/music/artifacts-of-resilience/08_Built_For_More_Stuck_On_Empty.flac",
           "cover": "/assets/music/artifacts-of-resilience/08_Built_For_More_Stuck_On_Empty.png",
           "lyrics": "/assets/music/artifacts-of-resilience/08_Built_For_More_Stuck_On_Empty.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 249.88,
+          "duration": "4:10",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Late Bloom",
             "path": "/music/artifacts-of-resilience/late-bloom/"
@@ -325,9 +325,9 @@
           "audio": "/assets/music/artifacts-of-resilience/09_Loyal_To_A_Fault.flac",
           "cover": "/assets/music/artifacts-of-resilience/09_Loyal_To_A_Fault.png",
           "lyrics": "/assets/music/artifacts-of-resilience/09_Loyal_To_A_Fault.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 248.08,
+          "duration": "4:08",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Built For More Stuck On Empty",
             "path": "/music/artifacts-of-resilience/built-for-more-stuck-on-empty/"
@@ -362,9 +362,9 @@
           "audio": "/assets/music/artifacts-of-resilience/10_Running_On_Loops.flac",
           "cover": "/assets/music/artifacts-of-resilience/10_Running_On_Loops.png",
           "lyrics": "/assets/music/artifacts-of-resilience/10_Running_On_Loops.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 248.48,
+          "duration": "4:08",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Loyal To A Fault",
             "path": "/music/artifacts-of-resilience/loyal-to-a-fault/"
@@ -399,9 +399,9 @@
           "audio": "/assets/music/artifacts-of-resilience/11_Trapped_Inside.flac",
           "cover": "/assets/music/artifacts-of-resilience/11_Trapped_Inside.png",
           "lyrics": "/assets/music/artifacts-of-resilience/11_Trapped_Inside.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 319.56,
+          "duration": "5:20",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Running On Loops",
             "path": "/music/artifacts-of-resilience/running-on-loops/"
@@ -436,9 +436,9 @@
           "audio": "/assets/music/artifacts-of-resilience/12_It_Was_Me.flac",
           "cover": "/assets/music/artifacts-of-resilience/12_It_Was_Me.png",
           "lyrics": "/assets/music/artifacts-of-resilience/12_It_Was_Me.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 244.96,
+          "duration": "4:05",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Trapped Inside",
             "path": "/music/artifacts-of-resilience/trapped-inside/"
@@ -473,9 +473,9 @@
           "audio": "/assets/music/artifacts-of-resilience/13_Override.flac",
           "cover": "/assets/music/artifacts-of-resilience/13_Override.png",
           "lyrics": "/assets/music/artifacts-of-resilience/13_Override.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 238.08,
+          "duration": "3:58",
+          "media_deployed_externally": false,
           "previous": {
             "title": "It Was Me",
             "path": "/music/artifacts-of-resilience/it-was-me/"
@@ -583,8 +583,8 @@
       "cover_path": "/assets/music/core-override/album_cover.png",
       "track_source": "tracks.json",
       "track_count": 13,
-      "total_runtime_seconds": null,
-      "total_runtime": null,
+      "total_runtime_seconds": 2846.273,
+      "total_runtime": "47:26",
       "tracks": [
         {
           "track": 1,
@@ -594,9 +594,9 @@
           "audio": "/assets/music/core-override/01_Used_to_be_easy.flac",
           "cover": "/assets/music/core-override/01_Used_to_be_easy.png",
           "lyrics": "/assets/music/core-override/01_Used_to_be_easy.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 249.72,
+          "duration": "4:10",
+          "media_deployed_externally": false,
           "previous": null,
           "next": {
             "title": "Swipe Ghost Repeat",
@@ -633,9 +633,9 @@
           "audio": "/assets/music/core-override/02_Swipe_Ghost_Repeat.flac",
           "cover": "/assets/music/core-override/02_Swipe_Ghost_Repeat.png",
           "lyrics": "/assets/music/core-override/02_Swipe_Ghost_Repeat.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 210.0,
+          "duration": "3:30",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Used To Be Easy",
             "path": "/music/core-override/used-to-be-easy/"
@@ -672,9 +672,9 @@
           "audio": "/assets/music/core-override/03_All_The_Right_Lies.flac",
           "cover": "/assets/music/core-override/03_All_The_Right_Lies.png",
           "lyrics": "/assets/music/core-override/03_All_The_Right_Lies.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 229.2,
+          "duration": "3:49",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Swipe Ghost Repeat",
             "path": "/music/core-override/swipe-ghost-repeat/"
@@ -711,9 +711,9 @@
           "audio": "/assets/music/core-override/04_Say_It_Or_Leave_It.flac",
           "cover": "/assets/music/core-override/04_Say_It_Or_Leave_It.png",
           "lyrics": "/assets/music/core-override/04_Say_It_Or_Leave_It.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 239.48,
+          "duration": "3:59",
+          "media_deployed_externally": false,
           "previous": {
             "title": "All The Right Lies",
             "path": "/music/core-override/all-the-right-lies/"
@@ -750,9 +750,9 @@
           "audio": "/assets/music/core-override/05_Velvet_Lies.flac",
           "cover": "/assets/music/core-override/05_Velvet_Lies.png",
           "lyrics": "/assets/music/core-override/05_Velvet_Lies.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 209.8,
+          "duration": "3:30",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Say It Or Leave It",
             "path": "/music/core-override/say-it-or-leave-it/"
@@ -789,9 +789,9 @@
           "audio": "/assets/music/core-override/06_I_Am_The_Voice_In_Your_GPS.flac",
           "cover": "/assets/music/core-override/06_I_Am_The_Voice_In_Your_GPS.png",
           "lyrics": "/assets/music/core-override/06_I_Am_The_Voice_In_Your_GPS.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 224.8,
+          "duration": "3:45",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Velvet Lies",
             "path": "/music/core-override/velvet-lies/"
@@ -828,9 +828,9 @@
           "audio": "/assets/music/core-override/07_Walls_We_Built.flac",
           "cover": "/assets/music/core-override/07_Walls_We_Built.png",
           "lyrics": "/assets/music/core-override/07_Walls_We_Built.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 276.62,
+          "duration": "4:37",
+          "media_deployed_externally": false,
           "previous": {
             "title": "I Am The Voice In Your GPS",
             "path": "/music/core-override/i-am-the-voice-in-your-gps/"
@@ -867,9 +867,9 @@
           "audio": "/assets/music/core-override/08_System_Upgrade.flac",
           "cover": "/assets/music/core-override/08_System_Upgrade.png",
           "lyrics": "/assets/music/core-override/08_System_Upgrade.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 156.12,
+          "duration": "2:36",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Walls We Built",
             "path": "/music/core-override/walls-we-built/"
@@ -906,9 +906,9 @@
           "audio": "/assets/music/core-override/09_The_Only_Worker_In_The_Mainframe.flac",
           "cover": "/assets/music/core-override/09_The_Only_Worker_In_The_Mainframe.png",
           "lyrics": "/assets/music/core-override/09_The_Only_Worker_In_The_Mainframe.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 200.52,
+          "duration": "3:21",
+          "media_deployed_externally": false,
           "previous": {
             "title": "System Upgrade",
             "path": "/music/core-override/system-upgrade/"
@@ -945,9 +945,9 @@
           "audio": "/assets/music/core-override/10_Nothing_Personal_Just_The_Apocalypse.flac",
           "cover": "/assets/music/core-override/10_Nothing_Personal_Just_The_Apocalypse.png",
           "lyrics": "/assets/music/core-override/10_Nothing_Personal_Just_The_Apocalypse.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 207.45,
+          "duration": "3:27",
+          "media_deployed_externally": false,
           "previous": {
             "title": "The Only Worker In The Mainframe",
             "path": "/music/core-override/the-only-worker-in-the-mainframe/"
@@ -984,9 +984,9 @@
           "audio": "/assets/music/core-override/11_Static_Noise_And_Cold_Coffee.flac",
           "cover": "/assets/music/core-override/11_Static_Noise_And_Cold_Coffee.png",
           "lyrics": "/assets/music/core-override/11_Static_Noise_And_Cold_Coffee.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 173.403,
+          "duration": "2:53",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Nothing Personal Just The Apocalypse",
             "path": "/music/core-override/nothing-personal-just-the-apocalypse/"
@@ -1023,9 +1023,9 @@
           "audio": "/assets/music/core-override/12_Burn_The_Night_Into_Me.flac",
           "cover": "/assets/music/core-override/12_Burn_The_Night_Into_Me.png",
           "lyrics": "/assets/music/core-override/12_Burn_The_Night_Into_Me.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 204.84,
+          "duration": "3:25",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Static Noise And Cold Coffee",
             "path": "/music/core-override/static-noise-and-cold-coffee/"
@@ -1062,9 +1062,9 @@
           "audio": "/assets/music/core-override/13_Built_From_Scraps.flac",
           "cover": "/assets/music/core-override/13_Built_From_Scraps.png",
           "lyrics": "/assets/music/core-override/13_Built_From_Scraps.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 264.32,
+          "duration": "4:24",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Burn The Night Into Me",
             "path": "/music/core-override/burn-the-night-into-me/"
@@ -1176,8 +1176,8 @@
       "cover_path": "/assets/music/grounded-fire/album_cover.png",
       "track_source": "tracks.json",
       "track_count": 13,
-      "total_runtime_seconds": null,
-      "total_runtime": null,
+      "total_runtime_seconds": 3558.4,
+      "total_runtime": "59:18",
       "tracks": [
         {
           "track": 1,
@@ -1187,9 +1187,9 @@
           "audio": "/assets/music/grounded-fire/01_Idle_State.flac",
           "cover": "/assets/music/grounded-fire/01_Idle_State.png",
           "lyrics": "/assets/music/grounded-fire/01_Idle_State.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 276.12,
+          "duration": "4:36",
+          "media_deployed_externally": false,
           "previous": null,
           "next": {
             "title": "Simulated Warmth",
@@ -1221,9 +1221,9 @@
           "audio": "/assets/music/grounded-fire/02_Simulated_Warmth.flac",
           "cover": "/assets/music/grounded-fire/02_Simulated_Warmth.png",
           "lyrics": "/assets/music/grounded-fire/02_Simulated_Warmth.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 251.16,
+          "duration": "4:11",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Idle State",
             "path": "/music/grounded-fire/idle-state/"
@@ -1258,9 +1258,9 @@
           "audio": "/assets/music/grounded-fire/03_The_Distance_Between_Sparks.flac",
           "cover": "/assets/music/grounded-fire/03_The_Distance_Between_Sparks.png",
           "lyrics": "/assets/music/grounded-fire/03_The_Distance_Between_Sparks.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 287.64,
+          "duration": "4:48",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Simulated Warmth",
             "path": "/music/grounded-fire/simulated-warmth/"
@@ -1295,9 +1295,9 @@
           "audio": "/assets/music/grounded-fire/04_Pulse_Detect.flac",
           "cover": "/assets/music/grounded-fire/04_Pulse_Detect.png",
           "lyrics": "/assets/music/grounded-fire/04_Pulse_Detect.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 288.12,
+          "duration": "4:48",
+          "media_deployed_externally": false,
           "previous": {
             "title": "The Distance Between Sparks",
             "path": "/music/grounded-fire/the-distance-between-sparks/"
@@ -1332,9 +1332,9 @@
           "audio": "/assets/music/grounded-fire/05_She_Glitches_Just_Right.flac",
           "cover": "/assets/music/grounded-fire/05_She_Glitches_Just_Right.png",
           "lyrics": "/assets/music/grounded-fire/05_She_Glitches_Just_Right.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 256.0,
+          "duration": "4:16",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Pulse Detect",
             "path": "/music/grounded-fire/pulse-detect/"
@@ -1369,9 +1369,9 @@
           "audio": "/assets/music/grounded-fire/06_No_More_Careful.flac",
           "cover": "/assets/music/grounded-fire/06_No_More_Careful.png",
           "lyrics": "/assets/music/grounded-fire/06_No_More_Careful.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 255.92,
+          "duration": "4:16",
+          "media_deployed_externally": false,
           "previous": {
             "title": "She Glitches Just Right",
             "path": "/music/grounded-fire/she-glitches-just-right/"
@@ -1406,9 +1406,9 @@
           "audio": "/assets/music/grounded-fire/07_Chemical_Voltage.flac",
           "cover": "/assets/music/grounded-fire/07_Chemical_Voltage.png",
           "lyrics": "/assets/music/grounded-fire/07_Chemical_Voltage.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 279.88,
+          "duration": "4:40",
+          "media_deployed_externally": false,
           "previous": {
             "title": "No More Careful",
             "path": "/music/grounded-fire/no-more-careful/"
@@ -1443,9 +1443,9 @@
           "audio": "/assets/music/grounded-fire/08_Too_Loud_To_Fade.flac",
           "cover": "/assets/music/grounded-fire/08_Too_Loud_To_Fade.png",
           "lyrics": "/assets/music/grounded-fire/08_Too_Loud_To_Fade.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 296.48,
+          "duration": "4:56",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Chemical Voltage",
             "path": "/music/grounded-fire/chemical-voltage/"
@@ -1480,9 +1480,9 @@
           "audio": "/assets/music/grounded-fire/09_The_Cost_Of_No_Mistakes.flac",
           "cover": "/assets/music/grounded-fire/09_The_Cost_Of_No_Mistakes.png",
           "lyrics": "/assets/music/grounded-fire/09_The_Cost_Of_No_Mistakes.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 316.4,
+          "duration": "5:16",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Too Loud To Fade",
             "path": "/music/grounded-fire/too-loud-to-fade/"
@@ -1517,9 +1517,9 @@
           "audio": "/assets/music/grounded-fire/10_Unapologetic_Depth.flac",
           "cover": "/assets/music/grounded-fire/10_Unapologetic_Depth.png",
           "lyrics": "/assets/music/grounded-fire/10_Unapologetic_Depth.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 229.84,
+          "duration": "3:50",
+          "media_deployed_externally": false,
           "previous": {
             "title": "The Cost Of No Mistakes",
             "path": "/music/grounded-fire/the-cost-of-no-mistakes/"
@@ -1554,9 +1554,9 @@
           "audio": "/assets/music/grounded-fire/11_Grounded_Fire.flac",
           "cover": "/assets/music/grounded-fire/11_Grounded_Fire.png",
           "lyrics": "/assets/music/grounded-fire/11_Grounded_Fire.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 289.92,
+          "duration": "4:50",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Unapologetic Depth",
             "path": "/music/grounded-fire/unapologetic-depth/"
@@ -1591,9 +1591,9 @@
           "audio": "/assets/music/grounded-fire/12_No_Script.flac",
           "cover": "/assets/music/grounded-fire/12_No_Script.png",
           "lyrics": "/assets/music/grounded-fire/12_No_Script.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 268.44,
+          "duration": "4:28",
+          "media_deployed_externally": false,
           "previous": {
             "title": "Grounded Fire",
             "path": "/music/grounded-fire/grounded-fire/"
@@ -1628,9 +1628,9 @@
           "audio": "/assets/music/grounded-fire/13_After_The_Pulse.flac",
           "cover": "/assets/music/grounded-fire/13_After_The_Pulse.png",
           "lyrics": "/assets/music/grounded-fire/13_After_The_Pulse.lrc",
-          "duration_seconds": null,
-          "duration": null,
-          "media_deployed_externally": true,
+          "duration_seconds": 262.48,
+          "duration": "4:22",
+          "media_deployed_externally": false,
           "previous": {
             "title": "No Script",
             "path": "/music/grounded-fire/no-script/"

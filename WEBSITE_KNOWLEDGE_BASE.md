@@ -159,7 +159,7 @@ The homepage should answer who this person is—not what services this person se
 
 The metadata below `assets/music/` is authoritative for published website music data. Every album directory contains `album.json` and `tracks.json`. Large FLAC, PNG, and LRC media files are deployed directly to the homepage and intentionally remain outside Git. The track manifest defines titles, order, and filename stems; routes, media paths, album statistics, and previous/next navigation are generated. Runtimes come from local FLAC STREAMINFO when available or deployed browser audio metadata otherwise.
 
-Album routes use `/music/<album>/`; track routes use `/music/<album>/<track>/`. Playback uses native HTML5 audio with no autoplay. LRC parsing supports a plain lyric view now and retains timestamps for future synchronized lyrics.
+Album routes use `/music/<album>/` and track routes use `/music/<album>/<track>/`. Playback uses native HTML5 audio with no autoplay. The player synchronizes timestamped LRC files and displays untimed lyrics as plain text when such files are available. The README documents local lyric preparation and manual media deployment.
 
 ## GitHub integration
 

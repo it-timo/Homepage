@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tap-Sync — dev-timo lyric timing</title>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --panel: #151922;
+    --panel-2: #1b202c;
+    --text: #d7dce6;
+    --dim: #8b93a5;
+    --accent: #5ee0c3;
+    --accent-dim: #2b6f60;
+    --warn: #e8b34b;
+    --border: #2a3040;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, sans-serif;
+  }
+  header {
+    display: flex; align-items: center; gap: 1rem;
+    padding: .6rem 1rem; background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 5;
+  }
+  header h1 { font-size: 1rem; margin: 0; letter-spacing: .05em; }
+  header .status { color: var(--dim); font-size: .85rem; margin-left: auto; }
+  main { display: flex; gap: 1rem; padding: 1rem; height: calc(100vh - 52px); }
+
+  /* sidebar */
+  #sidebar { width: 300px; flex-shrink: 0; overflow-y: auto; }
+  #sidebar h2 { font-size: .8rem; color: var(--dim); text-transform: uppercase;
+    letter-spacing: .08em; margin: 1rem 0 .3rem; }
+  .track {
+    display: flex; align-items: center; gap: .5rem; padding: .35rem .5rem;
+    border-radius: 6px; cursor: pointer; font-size: .85rem;
+  }
+  .track:hover { background: var(--panel-2); }
+  .track.active { background: var(--accent-dim); }
+  .track .num { color: var(--dim); width: 1.5em; text-align: right; }
+  .track .state { margin-left: auto; font-size: .75rem; color: var(--dim); }
+  .track .state.timed { color: var(--accent); }
+  .track .state.partial { color: var(--warn); }
+
+  /* workspace */
+  #workspace { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  #player {
+    display: flex; align-items: center; gap: .75rem;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: .5rem .75rem; margin-bottom: .75rem;
+    flex-wrap: wrap;
+  }
+  #player img { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
+  #track-title { font-weight: 600; }
+  #time { font-variant-numeric: tabular-nums; color: var(--dim); font-size: .85rem; }
+  button, select {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: .4rem .8rem; cursor: pointer; font: inherit;
+  }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent-dim); border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  #seek { flex: 1; min-width: 120px; accent-color: var(--accent); }
+
+  /* lyric list */
+  #lyrics {
+    flex: 1; overflow-y: auto; background: var(--panel);
+    border: 1px solid var(--border); border-radius: 8px; padding: .5rem;
+  }
+  .line {
+    display: grid; grid-template-columns: 9ch 1fr 5ch; gap: .5rem;
+    align-items: baseline; padding: .3rem .6rem; border-radius: 6px;
+    font-size: .95rem;
+  }
+  .line .ts { font-variant-numeric: tabular-nums; color: var(--dim); font-size: .8rem; }
+  .line .idx { color: var(--dim); font-size: .75rem; text-align: right; }
+  .line.next { background: var(--accent-dim); }
+  .line.next .ts { color: var(--text); }
+  .line.past { opacity: .55; }
+  .line.active-row { outline: 1px solid var(--accent); }
+  #empty { color: var(--dim); padding: 2rem; text-align: center; }
+  #hint { color: var(--dim); font-size: .8rem; padding: .5rem .75rem; }
+  kbd {
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 4px; padding: 0 .35em; font-size: .85em;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>TAP-SYNC</h1>
+  <span class="status" id="status">loading…</span>
+</header>
+<main>
+  <nav id="sidebar"><div id="tracklist"></div></nav>
+  <section id="workspace">
+    <div id="player">
+      <img id="cover" alt="">
+      <span id="track-title">select a track</span>
+      <span id="time">0:00.0 / 0:00.0</span>
+      <input type="range" id="seek" min="0" max="1000" value="0" step="1">
+      <button id="btn-play" title="Play / Pause (P)">▶</button>
+      <button id="btn-restart-line" title="Restart current line (R)">↺</button>
+      <button id="btn-neg" title="Nudge previous tap −0.1s (])">−.1</button>
+      <button id="btn-pos" title="Nudge current tap +0.1s ([)">+.1</button>
+      <button id="btn-undo" title="Undo last tap (Backspace)">↶ undo</button>
+      <button id="btn-save" class="primary" title="Write .lrc (S)" disabled>💾 save .lrc</button>
+    </div>
+    <div id="lyrics"></div>
+    <div id="hint">
+      <kbd>Space</kbd> tap when the line starts · <kbd>Enter</kbd> re-tap current line ·
+      <kbd>←</kbd>/<kbd>→</kbd> prev/next line · <kbd>[</kbd>/<kbd>]</kbd> nudge ∓0.1s ·
+      <kbd>P</kbd> play/pause · <kbd>R</kbd> restart line · <kbd>Backspace</kbd> undo ·
+      <kbd>S</kbd> save
+    </div>
+  </section>
+</main>
+<audio id="audio" preload="auto"></audio>
+
+<script>
+"use strict";
+
+const $ = (sel) => document.querySelector(sel);
+const audio = $("#audio");
+const state = {
+  albums: [],
+  albumIdx: -1,
+  trackIdx: -1,
+  lines: [],          // lyric texts
+  times: [],          // tap times in seconds (null until tapped)
+  selection: 0,
+  loading: false,
+  saving: false,
+  lineIdx: 0,
+  lastEdit: null,
+};
+
+// ---------- formatting ----------
+function fmtTime(sec) {
+  if (sec == null || isNaN(sec)) return "--:--.-";
+  const m = Math.floor(sec / 60), s = sec - m * 60;
+  return `${m}:${s < 10 ? "0" : ""}${s.toFixed(1)}`;
+}
+function fmtTs(sec) {
+  if (sec == null) return "";
+  const total = Math.max(0, Math.round(sec * 100));
+  const m = Math.floor(total / 6000), rest = total - m * 6000;
+  const s = Math.floor(rest / 100), cs = rest - s * 100;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}.${String(cs).padStart(2, "0")}`;
+}
+
+// ---------- sidebar ----------
+function renderSidebar() {
+  const host = $("#tracklist");
+  host.innerHTML = "";
+  state.albums.forEach((album, ai) => {
+    const h = document.createElement("h2");
+    h.textContent = album.title;
+    host.appendChild(h);
+    album.tracks.forEach((track, ti) => {
+      const el = document.createElement("div");
+      el.className = "track" + (ai === state.albumIdx && ti === state.trackIdx ? " active" : "");
+      const timed = track.timed;
+      const stateClass = timed ? "timed" : (track.lyrics_lines > 0 ? "partial" : "");
+      el.innerHTML =
+        `<span class="num">${track.n}</span>` +
+        `<span class="title">${escapeHtml(track.title)}</span>` +
+        `<span class="state ${stateClass}">${timed ? "✓" : track.lyrics_lines > 0 ? "…" : "—"}</span>`;
+      el.onclick = () => selectTrack(ai, ti);
+      host.appendChild(el);
+    });
+  });
+}
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// ---------- track selection ----------
+async function selectTrack(ai, ti) {
+  if (state.saving) return;
+  if (!state.loading && state.albumIdx === ai && state.trackIdx === ti) return;
+  const selection = ++state.selection;
+  const album = state.albums[ai];
+  const track = album.tracks[ti];
+  state.loading = true;
+  audio.pause();
+  $("#status").textContent = `Loading ${track.title}…`;
+  updateSaveButton();
+  const query = `album=${encodeURIComponent(album.slug)}&stem=${encodeURIComponent(track.stem)}`;
+  let lyricsData, lrcData;
+  try {
+    const [lyricsRes, lrcRes] = await Promise.all([
+      fetch(`/api/lyrics?${query}`),
+      fetch(`/api/lrc?${query}`),
+    ]);
+    if ((!lyricsRes.ok && lyricsRes.status !== 404) || !lrcRes.ok) {
+      throw new Error("could not load track");
+    }
+    [lyricsData, lrcData] = await Promise.all([lyricsRes.json(), lrcRes.json()]);
+  } catch (error) {
+    if (selection !== state.selection) return;
+    state.loading = false;
+    updateSaveButton();
+    $("#status").textContent = `ERROR: ${error.message}`;
+    return;
+  }
+  if (selection !== state.selection) return;
+  state.albumIdx = ai;
+  state.trackIdx = ti;
+  state.loading = false;
+  state.lines = lyricsData.lines || [];
+  state.times = state.lines.map(() => null);
+  state.lineIdx = 0;
+  state.lastEdit = null;
+  let timingMismatch = false;
+  if (lrcData.text) {
+    const offset = Number(lrcData.text.match(/^\[offset:([+-]?\d+)\]/im)?.[1] || 0) / 1000;
+    const timedLines = [];
+    for (const line of lrcData.text.split("\n")) {
+      const m = line.match(/^\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\](.*)$/);
+      if (!m) continue;
+      const frac = m[3] ? parseFloat("0." + m[3]) : 0;
+      timedLines.push({
+        time: Math.max(0, Number(m[1]) * 60 + Number(m[2]) + frac + offset),
+        text: m[4].trim(),
+      });
+    }
+    timingMismatch = timedLines.length !== state.lines.length ||
+      timedLines.some((line, i) => line.text !== state.lines[i].trim());
+    if (!timingMismatch) {
+      state.times = timedLines.map((line) => line.time);
+    }
+  }
+  $("#track-title").textContent = `${track.n}. ${track.title}`;
+  $("#cover").src = track.cover;
+  audio.src = track.audio;
+  audio.load();
+  renderSidebar();
+  renderLyrics();
+  updateSaveButton();
+  $("#status").textContent = `${album.title} · ${state.lines.length} lines` +
+    (timingMismatch ? " (existing lyrics differ from the cleaned source; timestamps were skipped)" :
+     lrcData.source === "draft" ? " (auto-draft loaded — correct + save)" :
+     lrcData.source === "final" ? " (existing .lrc loaded)" : "");
+}
+
+// ---------- lyric list ----------
+function renderLyrics() {
+  const host = $("#lyrics");
+  host.innerHTML = "";
+  if (!state.lines.length) {
+    host.innerHTML = `<div id="empty">no clean lyrics — run <code>python3 tools/extract_lyrics.py</code></div>`;
+    return;
+  }
+  state.lines.forEach((text, i) => {
+    const el = document.createElement("div");
+    el.className = "line" + (i === currentLine() ? " next" : "") + (state.times[i] != null ? " past" : "");
+    el.id = `line-${i}`;
+    el.innerHTML = `<span class="ts">${fmtTs(state.times[i])}</span>` +
+      `<span class="text">${escapeHtml(text)}</span>` +
+      `<span class="idx">${i + 1}</span>`;
+    el.onclick = () => seekToLine(i);
+    host.appendChild(el);
+  });
+}
+function currentLine() {
+  return state.lineIdx;
+}
+function highlightCurrent() {
+  document.querySelectorAll(".line").forEach((el) => el.classList.remove("active-row"));
+  const idx = currentLine();
+  const el = document.getElementById(`line-${idx}`);
+  if (el) {
+    el.classList.add("active-row");
+    el.scrollIntoView({ block: "nearest" });
+  }
+}
+
+// ---------- tapping ----------
+function canEdit() {
+  return !state.loading && !state.saving && state.lines.length > 0;
+}
+function updateSaveButton() {
+  $("#btn-save").disabled = !canEdit() || !state.times.some((t) => t != null);
+}
+function editTime(index, time) {
+  state.lastEdit = { index, time: state.times[index] };
+  state.times[index] = time;
+  updateSaveButton();
+}
+function tap(advance = true) {
+  if (!canEdit() || !Number.isFinite(audio.duration)) return;
+  const idx = currentLine();
+  editTime(idx, audio.currentTime);
+  if (advance) state.lineIdx = Math.min(idx + 1, state.lines.length - 1);
+  renderLyrics();
+  highlightCurrent();
+}
+function undo() {
+  if (!canEdit() || !state.lastEdit) return;
+  const { index, time } = state.lastEdit;
+  state.lineIdx = index;
+  state.times[index] = time;
+  state.lastEdit = null;
+  updateSaveButton();
+  renderLyrics();
+}
+function nudge(delta) {
+  if (!canEdit()) return;
+  const idx = currentLine();
+  if (state.times[idx] == null) return;
+  editTime(idx, Math.min(audio.duration || Infinity, Math.max(0, state.times[idx] + delta)));
+  renderLyrics();
+}
+function seekToLine(i) {
+  if (!canEdit()) return;
+  state.lineIdx = Math.max(0, Math.min(i, state.lines.length - 1));
+  renderLyrics();
+  highlightCurrent();
+  if (state.times[state.lineIdx] != null) audio.currentTime = state.times[state.lineIdx];
+}
+
+// ---------- saving ----------
+async function save() {
+  if ($("#btn-save").disabled) return;
+  const album = state.albums[state.albumIdx];
+  const track = album.tracks[state.trackIdx];
+  // Fill any remaining gaps with a linear estimate between known anchors.
+  const times = fillGaps(state.times, state.lines.length)
+    .map((time) => Math.min(time, audio.duration || Infinity));
+  state.saving = true;
+  updateSaveButton();
+  try {
+    const res = await fetch("/api/save", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ album: album.slug, stem: track.stem, times }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "save failed");
+    $("#status").textContent = `saved ${data.path} (${data.lines} lines)`;
+    state.times = times;
+    state.lastEdit = null;
+    track.timed = true;
+    track.lrc_lines = data.lines;
+    renderLyrics();
+    renderSidebar();
+  } catch (error) {
+    $("#status").textContent = `ERROR: ${error.message}`;
+  } finally {
+    state.saving = false;
+    updateSaveButton();
+  }
+}
+function fillGaps(times, n) {
+  const out = times.slice();
+  for (let i = 0; i < n; i++) {
+    if (out[i] != null) continue;
+    // find nearest known before/after
+    let before = -1, after = -1;
+    for (let j = i - 1; j >= 0; j--) if (out[j] != null) { before = j; break; }
+    for (let j = i + 1; j < n; j++) if (out[j] != null) { after = j; break; }
+    if (before >= 0 && after >= 0) {
+      const span = (out[after] - out[before]) / (after - before);
+      out[i] = out[before] + span * (i - before);
+    } else if (before >= 0) {
+      out[i] = out[before] + 2.5 * (i - before);
+    } else if (after >= 0) {
+      out[i] = Math.max(0, out[after] - 2.5 * (after - i));
+    } else {
+      out[i] = 0;
+    }
+  }
+  return out.map((t) => Math.round(t * 100) / 100);
+}
+
+// ---------- player ----------
+$("#btn-play").onclick = () => audio.paused ? audio.play() : audio.pause();
+$("#btn-restart-line").onclick = () => {
+  const i = currentLine();
+  if (state.times[i] != null) audio.currentTime = state.times[i];
+  audio.play();
+};
+$("#btn-undo").onclick = undo;
+$("#btn-neg").onclick = () => nudge(-0.1);
+$("#btn-pos").onclick = () => nudge(0.1);
+$("#btn-save").onclick = save;
+$("#seek").oninput = () => {
+  if (audio.duration) audio.currentTime = (parseFloat($("#seek").value) / 1000) * audio.duration;
+};
+audio.ontimeupdate = () => {
+  const t = audio.currentTime, d = audio.duration || 0;
+  $("#time").textContent = `${fmtTime(t)} / ${fmtTime(d)}`;
+  if (d) $("#seek").value = Math.round((t / d) * 1000);
+};
+audio.onplay = () => { $("#btn-play").textContent = "⏸"; };
+audio.onpause = () => { $("#btn-play").textContent = "▶"; };
+
+// ---------- keyboard ----------
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  if (e.code === "Space") { e.preventDefault(); tap(); }
+  else if (e.key === "Enter") { e.preventDefault(); tap(false); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); seekToLine(currentLine() + 1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); seekToLine(currentLine() - 1); }
+  else if (e.key === "[") nudge(-0.1);
+  else if (e.key === "]") nudge(0.1);
+  else if (e.key === "p" || e.key === "P") audio.paused ? audio.play() : audio.pause();
+  else if (e.key === "r" || e.key === "R") $("#btn-restart-line").click();
+  else if (e.key === "Backspace") { e.preventDefault(); undo(); }
+  else if (e.key === "s" || e.key === "S") save();
+});
+
+// ---------- boot ----------
+(async function boot() {
+  const res = await fetch("/api/state");
+  state.albums = await res.json();
+  renderSidebar();
+  // auto-select first track with untimed lyrics
+  outer:
+  for (let ai = 0; ai < state.albums.length; ai++) {
+    for (let ti = 0; ti < state.albums[ai].tracks.length; ti++) {
+      if (state.albums[ai].tracks[ti].lyrics_lines > 0 && !state.albums[ai].tracks[ti].timed) {
+        await selectTrack(ai, ti);
+        break outer;
+      }
+    }
+  }
+  $("#status").textContent = state.albumIdx >= 0 ? $("#status").textContent : "no untimed tracks — all done ✓";
+})();
+</script>
+</body>
+</html>

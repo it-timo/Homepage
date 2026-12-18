@@ -109,7 +109,7 @@ def build_records() -> dict[str, dict]:
     for album in music["albums"]:
         add(records, album["path"], album["title"], album["description"], "album", "music.album")
         for track in album["tracks"]:
-            description = f'{track["title"]}, track {track["track"]} from {album["title"]}. Listen with synchronized lyrics and explore connected archive records.'
+            description = f'{track["title"]}, track {track["track"]} from {album["title"]}. Listen and explore connected archive records.'
             add(records, track["path"], track["title"], description, "track", "music.song")
     return records
 

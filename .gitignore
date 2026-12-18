@@ -1,2 +1,20 @@
 __pycache__/
 *.py[cod]
+
+# Music media is deployed directly to the website; only metadata is versioned.
+assets/music/**/*.flac
+assets/music/**/*.png
+assets/music/**/*.lrc
+
+# Untimed lyric sources are pipeline input for generating .lrc files.
+lyrics-src/
+
+# Intermediate lyric-timing artifacts (regenerable; not published).
+lyrics-clean/
+lyrics-draft/
+
+# Deploy staging area for manual server uploads (see tools/stage_deploy.py).
+deploy-staging/
+
+# Optional-dependency venv for tools/auto_time_lyrics.py (Whisper).
+tools/.venv/

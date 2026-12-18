@@ -5,38 +5,15 @@
     "title": "DNS Database",
     "status": "LONG-RUNNING",
     "kind": "Backend system",
-    "summary": "A production Go service for ingesting, resolving, storing, and querying domain, IP, CNAME, and reverse-DNS relationships.",
-    "purpose": "Maintain a durable DNS intelligence store that can absorb large file-based inputs, refresh stale records, expose predictable query interfaces, and remain operable under sustained workloads.",
+    "summary": "A large Go backend shaped around lifecycle design, documentation, and the belief that software should remain understandable years later.",
+    "purpose": "Long-term engineering craftsmanship rather than novelty: explicit lifecycles, durable storage, documented decisions, and tests that make change safer.",
     "facts": [
-      "Modular Go service with 50+ tracked test files",
-      "RocksDB-backed persistent storage",
-      "Domain and reverse-DNS file ingestion",
-      "A, AAAA, and CNAME resolution workflows",
-      "Unix-socket and REST query interfaces",
-      "Prometheus monitoring and profiling support"
+      "Approximately 13,000 lines of Go",
+      "Approximately 90% test coverage",
+      "RocksDB-based storage",
+      "Extensive documentation",
+      "Lifecycle-focused design"
     ],
-    "ownership": "Created and architected nearly the entire DNS Database system, including its core package structure, storage model, ingestion and resolution flows, transport interfaces, lifecycle behavior, documentation, and test strategy. Later commits and maintenance by other contributors do not represent shared creation of the underlying system.",
-    "architecture": [
-      "Directory watchers turn domain and reverse-DNS files into bounded processing flows.",
-      "Resolver workers enrich records through DNS lookups with configurable retries and backoff.",
-      "RocksDB stores bidirectional domain, IP, CNAME, blacklist, and TLD relationships.",
-      "REST and Unix-socket servers expose the same query model to different consumers.",
-      "Configuration controls worker counts, channel buffers, retention, freshness, storage tuning, and shutdown behavior."
-    ],
-    "engineeringFocus": [
-      "Coordinate high-volume concurrent work without leaking goroutines or losing completion signals.",
-      "Keep related indexes consistent when records are updated, merged, deleted, or refreshed.",
-      "Separate ingestion, resolution, persistence, transport, and monitoring into testable packages.",
-      "Make long-lived operations observable and safely stoppable.",
-      "Document architecture and operating constraints so the system remains maintainable beyond its original implementation."
-    ],
-    "evidence": [
-      "More than 130 tracked source and support files across server, client, storage, resolver, watcher, monitoring, and configuration packages.",
-      "Unit, integration, race-oriented, and stress-oriented test suites.",
-      "Module-level architecture documentation and a detailed operator README.",
-      "Containerized build and validation flow with linting, security checks, race detection, coverage, and profiling."
-    ],
-    "disclosure": "Source code, internal package names, infrastructure addresses, production sizing, and organization-specific operating details are intentionally not published.",
     "technologies": [
       "Go",
       "RocksDB"
@@ -58,7 +35,32 @@
         "type": "shares_principle",
         "target": "note:maintainability-over-hype"
       }
-    ]
+    ],
+    "overview": [
+      "DNS Database is the clearest engineering record of sustained work in this archive: a Go backend of approximately 13,000 lines, backed by RocksDB and supported by extensive documentation and roughly 90 percent test coverage.",
+      "Its defining concern is lifecycle design. Storage, behavior, tests, and documentation are treated as parts of one system that must remain understandable after the original implementation context has faded."
+    ],
+    "architecture": [
+      {
+        "label": "Application core",
+        "detail": "A substantial Go backend organized around explicit, lifecycle-focused behavior."
+      },
+      {
+        "label": "Persistence",
+        "detail": "RocksDB provides the storage foundation and makes data lifecycle decisions a first-class architectural concern."
+      },
+      {
+        "label": "Confidence",
+        "detail": "Approximately 90% test coverage supports change, while extensive documentation preserves intent beyond the code."
+      }
+    ],
+    "concerns": [
+      "Data lifecycle and persistence",
+      "Safe change over a long project life",
+      "Documentation as part of architecture",
+      "Tests as maintained design knowledge"
+    ],
+    "represents": "Long-term engineering craftsmanship: not only making a backend work, but making its behavior and history possible to understand years later."
   },
   {
     "slug": "test-generation-platform",
@@ -66,38 +68,14 @@
     "title": "Test Generation Platform",
     "status": "ACTIVE",
     "kind": "Test automation",
-    "summary": "A company-wide QA platform that turns reviewable test contracts into deterministic Playwright execution and evidence.",
-    "purpose": "Make release-gate intent understandable to humans while keeping generation, execution, scheduling, and result reporting repeatable enough for CI.",
+    "summary": "Transforms human-written test cases into executable Playwright automation.",
+    "purpose": "Bridge the language people use to describe quality with the automation systems used to verify it, without making either side incidental.",
     "facts": [
-      "KiwiTCMS to DSL to IR to Playwright pipeline",
-      "Schema-driven command contracts and selector profiles",
-      "Deterministic TypeScript generation with Jinja2",
-      "Lane-aware parallel execution",
-      "JUnit, HTML, trace, and per-case video evidence",
-      "Shared Docker runtime for local, CI, and interactive use"
+      "Human-readable cases originate in KiwiTCMS",
+      "Automation is generated for Playwright",
+      "Templates keep generated output understandable",
+      "Docker supports repeatable environments"
     ],
-    "ownership": "Sole creator and architect of the Playwright QA platform. Designed and implemented the generator, runtime orchestration, KiwiTCMS integration, DSL and selector contracts, CI behavior, evidence handling, scheduling, documentation, and external-case integration.",
-    "architecture": [
-      "KiwiTCMS holds intended coverage and human-readable case contracts.",
-      "Normalization and schema-driven mapping translate case text into an explicit intermediate representation.",
-      "Jinja2 templates render understandable Playwright TypeScript rather than opaque runtime instructions.",
-      "Profile inheritance composes shared, product-specific, and legacy DSL, selector, and runtime layers.",
-      "A single containerized entrypoint coordinates export, lint, generation, execution, reporting, traces, and interactive debugging."
-    ],
-    "engineeringFocus": [
-      "Keep the same input deterministic across normalization, mapping, rendering, and execution.",
-      "Reject ambiguous test language through lint modes, typed selector semantics, and contract tests.",
-      "Support multiple products without copying the generator or weakening the shared schema.",
-      "Schedule shared-user cases safely while preserving parallelism for independent cases.",
-      "Preserve useful evidence and map terminal test outcomes back into the test-management system."
-    ],
-    "evidence": [
-      "Roughly 14,000 lines across Python, TypeScript, shell orchestration, templates, and integration tooling.",
-      "More than 20 focused generator contract-test modules plus integration-library tests.",
-      "Dedicated documentation for operators, stakeholders, DSL authors, schema contracts, selectors, troubleshooting, and adapters.",
-      "Dry-run and strict lint paths allow case authors and CI to validate contracts before execution."
-    ],
-    "disclosure": "The implementation, product-specific selectors, test cases, internal endpoints, and organization-specific CI configuration remain private. The architecture and engineering principles are described at a system level.",
     "technologies": [
       "KiwiTCMS",
       "Playwright",
@@ -127,7 +105,36 @@
         "type": "related_system",
         "target": "project:jarvis"
       }
-    ]
+    ],
+    "overview": [
+      "The Test Generation Platform addresses the distance between a test case written for people and automation written for execution. Human-readable cases originate in KiwiTCMS and are transformed toward executable Playwright tests.",
+      "The work combines Python, TypeScript, Docker, Jinja2, KiwiTCMS, and Playwright. The central challenge is preserving test intent while moving between human and executable representations."
+    ],
+    "architecture": [
+      {
+        "label": "Human source",
+        "detail": "KiwiTCMS keeps test intent in a form that remains readable and maintainable by people."
+      },
+      {
+        "label": "Transformation",
+        "detail": "Python and Jinja2 participate in producing understandable automation rather than opaque generated output."
+      },
+      {
+        "label": "Execution",
+        "detail": "Playwright and TypeScript provide the browser-automation target; Docker supports repeatable environments."
+      },
+      {
+        "label": "Extension boundary",
+        "detail": "The External Playwright Adapter lets independent repositories participate without erasing their ownership boundaries."
+      }
+    ],
+    "concerns": [
+      "Preserving intent during generation",
+      "Readable generated automation",
+      "Repeatable execution environments",
+      "Integration without unnecessary coupling"
+    ],
+    "represents": "A bridge between how people describe quality and how systems execute it."
   },
   {
     "slug": "external-playwright-adapter",
@@ -135,36 +142,13 @@
     "title": "External Playwright Adapter",
     "status": "ACTIVE",
     "kind": "Integration",
-    "summary": "An isolated adapter that lets independently owned Playwright suites participate in shared execution, evidence, and test-management workflows.",
-    "purpose": "Let teams keep specialized tests beside their own code without importing framework internals or weakening the canonical DSL-based release gate.",
+    "summary": "Allows external repositories to participate in a larger testing ecosystem.",
+    "purpose": "A pragmatic boundary: teams can keep tests near their own code while still taking part in shared execution and reporting workflows.",
     "facts": [
-      "One governed source directory maps to one managed test case",
-      "Repository, ref, and path validation before execution",
-      "Aggregates multiple Playwright specs into one managed result",
-      "Synthetic JUnit output carries source revision and authority metadata",
-      "Dry-run-first synchronization for case metadata"
+      "Designed for external repositories",
+      "Connects independent test suites",
+      "Part of a broader testing ecosystem"
     ],
-    "ownership": "Sole designer and implementer of the external Playwright adapter, including repository synchronization, path validation, isolated dependency installation, execution aggregation, result mapping, and CI-safe source references.",
-    "architecture": [
-      "External cases are separated before canonical DSL generation begins.",
-      "The runtime validates a governed repository, revision, relative path, and required spec files.",
-      "External suites install and use their own dependencies instead of importing framework internals.",
-      "Multiple contained Playwright tests are reduced to one authoritative managed-case outcome.",
-      "Synthetic JUnit records preserve source path, revision, commit, and execution authority."
-    ],
-    "engineeringFocus": [
-      "Create a removable integration boundary that does not contaminate the core generator.",
-      "Prevent test-management content from selecting arbitrary repositories or escaping configured roots.",
-      "Define deterministic semantics for failed, errored, skipped, and empty external suites.",
-      "Keep metadata synchronization reviewable through dry-run, strict validation, and explicit apply modes."
-    ],
-    "evidence": [
-      "Dedicated adapter documentation and focused automated tests.",
-      "Explicit isolation and removal contracts.",
-      "Source revision metadata travels with generated execution evidence.",
-      "CI and local execution use the same orchestration path."
-    ],
-    "disclosure": "Repository addresses, branch policies, job-token configuration, case metadata, and product-specific tests are private.",
     "technologies": [
       "Playwright",
       "TypeScript",
@@ -183,7 +167,32 @@
         "type": "part_of_ecosystem",
         "target": "project:test-generation-platform"
       }
-    ]
+    ],
+    "overview": [
+      "The External Playwright Adapter is the pragmatic edge of the larger test-generation ecosystem. It exists so repositories outside the central system can participate in shared testing workflows.",
+      "Its significance is architectural rather than visual: integration should respect the boundary of the external repository instead of forcing every test suite into one ownership model."
+    ],
+    "architecture": [
+      {
+        "label": "External ownership",
+        "detail": "Tests can remain close to the repositories and teams responsible for them."
+      },
+      {
+        "label": "Shared participation",
+        "detail": "Independent Playwright suites can take part in the broader execution and reporting ecosystem."
+      },
+      {
+        "label": "Repeatability",
+        "detail": "TypeScript, Playwright, and Docker form the known technical context for the adapter."
+      }
+    ],
+    "concerns": [
+      "Repository boundaries",
+      "Pragmatic interoperability",
+      "Independent test suites",
+      "Shared execution without centralizing everything"
+    ],
+    "represents": "Pragmatic integration: a small boundary component that makes a larger system usable in the real world."
   },
   {
     "slug": "jarvis",
@@ -230,26 +239,35 @@
         "type": "shares_theme",
         "target": "album:core-override"
       }
-    ]
-  },
-  {
-    "slug": "goboot",
-    "path": "",
-    "title": "GoBoot",
-    "status": "CURRENT PRIORITY",
-    "kind": "Engineering work",
-    "summary": "A current area of focus. The public archive will expand when there is stable context worth preserving.",
-    "purpose": "Listed honestly as current work without inventing a public specification before one exists.",
-    "facts": [],
-    "technologies": [
-      "Go"
     ],
-    "themes": [
-      "engineering"
+    "overview": [
+      "JARVIS is a personal orchestration platform for reducing context switching across software projects, memory, documentation, automation, and creative work.",
+      "The project is where several recurring concerns converge: preserving context, connecting records, letting automation carry work forward, and keeping human responsibility visible at consequential decisions."
     ],
-    "featured": false,
-    "id": "project:goboot",
-    "type": "project",
-    "relationships": []
+    "architecture": [
+      {
+        "label": "Orchestration",
+        "detail": "LangGraph and LiteLLM are part of the planned foundation for coordinated workflows and model access."
+      },
+      {
+        "label": "Service and interface",
+        "detail": "FastAPI and React are planned as the service and interaction layers."
+      },
+      {
+        "label": "Memory and durable data",
+        "detail": "ChromaDB and PostgreSQL are planned for retrieval-oriented memory and structured persistence."
+      },
+      {
+        "label": "Control principle",
+        "detail": "Autonomous Until The Gate allows routine work to advance while explicit human gates protect consequential choices."
+      }
+    ],
+    "concerns": [
+      "Reducing context switching",
+      "Connecting memory and documentation",
+      "Useful autonomy with visible limits",
+      "Keeping creative and engineering work in one understandable context"
+    ],
+    "represents": "The convergence of systems thinking across domains, with autonomy treated as a responsibility and architecture problem rather than a novelty."
   }
 ]

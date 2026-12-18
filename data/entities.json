@@ -20,9 +20,25 @@
         "indirect influence"
       ],
       "id": "experiment:more-powerful-passenger",
-      "relationships": [],
-      "path": "",
-      "incoming_relationships": []
+      "relationships": [
+        {
+          "type": "explores_through",
+          "target": "experiment:narrative-simulation",
+          "title": "Narrative Simulation",
+          "path": "/experiments/#narrative-simulation",
+          "entity_type": "Story systems"
+        }
+      ],
+      "path": "/experiments/#more-powerful-passenger",
+      "incoming_relationships": [
+        {
+          "type": "referenced_by",
+          "target": "article:systems-stories-and-the-same-curiosity",
+          "title": "Systems, Stories, and the Same Curiosity",
+          "path": "/library/articles/systems-stories-and-the-same-curiosity/",
+          "entity_type": "article"
+        }
+      ]
     },
     {
       "slug": "manhwa-concepts",
@@ -42,9 +58,25 @@
         "story structure"
       ],
       "id": "experiment:manhwa-concepts",
-      "relationships": [],
-      "path": "",
-      "incoming_relationships": []
+      "relationships": [
+        {
+          "type": "uses",
+          "target": "experiment:narrative-simulation",
+          "title": "Narrative Simulation",
+          "path": "/experiments/#narrative-simulation",
+          "entity_type": "Story systems"
+        }
+      ],
+      "path": "/experiments/#manhwa-concepts",
+      "incoming_relationships": [
+        {
+          "type": "referenced_by",
+          "target": "experiment:narrative-simulation",
+          "title": "Narrative Simulation",
+          "path": "/experiments/#narrative-simulation",
+          "entity_type": "Story systems"
+        }
+      ]
     },
     {
       "slug": "narrative-simulation",
@@ -63,16 +95,46 @@
         "simulation"
       ],
       "id": "experiment:narrative-simulation",
-      "relationships": [],
-      "path": "",
-      "incoming_relationships": []
+      "relationships": [
+        {
+          "type": "informs",
+          "target": "experiment:manhwa-concepts",
+          "title": "Manhwa Concepts",
+          "path": "/experiments/#manhwa-concepts",
+          "entity_type": "Long-term creative exploration"
+        }
+      ],
+      "path": "/experiments/#narrative-simulation",
+      "incoming_relationships": [
+        {
+          "type": "referenced_by",
+          "target": "experiment:more-powerful-passenger",
+          "title": "More Powerful Passenger",
+          "path": "/experiments/#more-powerful-passenger",
+          "entity_type": "Civilization-scale god simulation"
+        },
+        {
+          "type": "referenced_by",
+          "target": "experiment:manhwa-concepts",
+          "title": "Manhwa Concepts",
+          "path": "/experiments/#manhwa-concepts",
+          "entity_type": "Long-term creative exploration"
+        },
+        {
+          "type": "referenced_by",
+          "target": "article:systems-stories-and-the-same-curiosity",
+          "title": "Systems, Stories, and the Same Curiosity",
+          "path": "/library/articles/systems-stories-and-the-same-curiosity/",
+          "entity_type": "article"
+        }
+      ]
     },
     {
       "slug": "artifacts-of-resilience",
       "path": "/music/artifacts-of-resilience/",
       "title": "Artifacts of Resilience",
-      "year": 2025,
-      "status": "catalogued",
+      "year": 2026,
+      "status": "released",
       "cover": "album_cover.png",
       "description": "An album about endurance through difficult periods: resilience, responsibility, persistence, and recovery.",
       "themes": [
@@ -85,9 +147,10 @@
       "youtube": "",
       "soundcloud": "",
       "cover_path": "/assets/music/artifacts-of-resilience/album_cover.png",
+      "track_source": "tracks.json",
       "track_count": 13,
-      "total_runtime_seconds": null,
-      "total_runtime": null,
+      "total_runtime_seconds": 3372.08,
+      "total_runtime": "56:12",
       "id": "album:artifacts-of-resilience",
       "type": "album",
       "relationships": [
@@ -192,6 +255,13 @@
       ],
       "summary": "An album about endurance through difficult periods: resilience, responsibility, persistence, and recovery.",
       "incoming_relationships": [
+        {
+          "type": "referenced_by",
+          "target": "music-commentary:artifacts-of-resilience-endurance",
+          "title": "Artifacts of Resilience — Endurance as a Record",
+          "path": "/library/music-commentary/artifacts-of-resilience-endurance/",
+          "entity_type": "music-commentary"
+        },
         {
           "type": "referenced_by",
           "target": "note:maintainability-over-hype",
@@ -312,9 +382,10 @@
       "youtube": "",
       "soundcloud": "",
       "cover_path": "/assets/music/core-override/album_cover.png",
+      "track_source": "tracks.json",
       "track_count": 13,
-      "total_runtime_seconds": null,
-      "total_runtime": null,
+      "total_runtime_seconds": 2846.273,
+      "total_runtime": "47:26",
       "id": "album:core-override",
       "type": "album",
       "relationships": [
@@ -442,6 +513,27 @@
         },
         {
           "type": "referenced_by",
+          "target": "music-commentary:core-override-digital-life",
+          "title": "Core Override — Identity in Digital Life",
+          "path": "/library/music-commentary/core-override-digital-life/",
+          "entity_type": "music-commentary"
+        },
+        {
+          "type": "referenced_by",
+          "target": "music-commentary:grounded-fire-three-acts",
+          "title": "Grounded Fire in Three Acts",
+          "path": "/library/music-commentary/grounded-fire-three-acts/",
+          "entity_type": "music-commentary"
+        },
+        {
+          "type": "referenced_by",
+          "target": "music-commentary:used-to-be-easy-memory-not-ghosts",
+          "title": "Used To Be Easy — Memory, Not Ghosts",
+          "path": "/library/music-commentary/used-to-be-easy-memory-not-ghosts/",
+          "entity_type": "music-commentary"
+        },
+        {
+          "type": "referenced_by",
           "target": "track:core-override:used-to-be-easy",
           "title": "Used To Be Easy",
           "path": "/music/core-override/used-to-be-easy/",
@@ -544,8 +636,8 @@
       "slug": "grounded-fire",
       "path": "/music/grounded-fire/",
       "title": "Grounded Fire",
-      "year": null,
-      "status": "catalogued",
+      "year": 2026,
+      "status": "released",
       "cover": "album_cover.png",
       "description": "A concept album about reconnection after emotional and technological disconnection, moving through disconnection, reactivation, and self-respect through intensity.",
       "themes": [
@@ -558,9 +650,10 @@
       "youtube": "",
       "soundcloud": "",
       "cover_path": "/assets/music/grounded-fire/album_cover.png",
+      "track_source": "tracks.json",
       "track_count": 13,
-      "total_runtime_seconds": null,
-      "total_runtime": null,
+      "total_runtime_seconds": 3558.4,
+      "total_runtime": "59:18",
       "id": "album:grounded-fire",
       "type": "album",
       "relationships": [
@@ -665,6 +758,20 @@
       ],
       "summary": "A concept album about reconnection after emotional and technological disconnection, moving through disconnection, reactivation, and self-respect through intensity.",
       "incoming_relationships": [
+        {
+          "type": "referenced_by",
+          "target": "article:systems-stories-and-the-same-curiosity",
+          "title": "Systems, Stories, and the Same Curiosity",
+          "path": "/library/articles/systems-stories-and-the-same-curiosity/",
+          "entity_type": "article"
+        },
+        {
+          "type": "referenced_by",
+          "target": "music-commentary:grounded-fire-three-acts",
+          "title": "Grounded Fire in Three Acts",
+          "path": "/library/music-commentary/grounded-fire-three-acts/",
+          "entity_type": "music-commentary"
+        },
         {
           "type": "referenced_by",
           "target": "track:grounded-fire:idle-state",
@@ -810,8 +917,79 @@
           "title": "JARVIS",
           "path": "/projects/jarvis.html",
           "entity_type": "project"
+        },
+        {
+          "type": "referenced_by",
+          "target": "project-journal:autonomous-until-the-gate",
+          "title": "Autonomous Until the Gate",
+          "path": "/library/project-journals/autonomous-until-the-gate/",
+          "entity_type": "project-journal"
+        },
+        {
+          "type": "referenced_by",
+          "target": "project-journal:dns-database-lifecycle-design",
+          "title": "DNS Database and Lifecycle-Focused Design",
+          "path": "/library/project-journals/dns-database-lifecycle-design/",
+          "entity_type": "project-journal"
         }
       ]
+    },
+    {
+      "title": "Systems, Stories, and the Same Curiosity",
+      "slug": "systems-stories-and-the-same-curiosity",
+      "collection": "articles",
+      "status": "living essay",
+      "year": 2026,
+      "date": null,
+      "summary": "Software, music, and worldbuilding use different materials, but repeatedly return to emergence, persistence, identity, responsibility, and connection.",
+      "themes": [
+        "systems",
+        "stories",
+        "emergence",
+        "identity",
+        "connection"
+      ],
+      "relationships": [
+        {
+          "type": "related_to",
+          "target": "project:jarvis",
+          "title": "JARVIS",
+          "path": "/projects/jarvis.html",
+          "entity_type": "project"
+        },
+        {
+          "type": "related_to",
+          "target": "album:grounded-fire",
+          "title": "Grounded Fire",
+          "path": "/music/grounded-fire/",
+          "entity_type": "album"
+        },
+        {
+          "type": "related_to",
+          "target": "experiment:more-powerful-passenger",
+          "title": "More Powerful Passenger",
+          "path": "/experiments/#more-powerful-passenger",
+          "entity_type": "Civilization-scale god simulation"
+        },
+        {
+          "type": "related_to",
+          "target": "experiment:narrative-simulation",
+          "title": "Narrative Simulation",
+          "path": "/experiments/#narrative-simulation",
+          "entity_type": "Story systems"
+        }
+      ],
+      "id": "article:systems-stories-and-the-same-curiosity",
+      "type": "article",
+      "path": "/library/articles/systems-stories-and-the-same-curiosity/",
+      "source": "content/articles/systems-stories-and-the-same-curiosity.md",
+      "body": [
+        "Software, music, and worldbuilding can look like unrelated bodies of work when they are arranged by medium. The connection becomes clearer when they are arranged by question.",
+        "How do complex things emerge from simple rules? How does identity persist while a system changes? What does responsibility mean when influence is indirect? How do people and systems retain context, recover from disruption, and reconnect?",
+        "DNS Database approaches persistence through storage lifecycles, tests, and documentation. JARVIS approaches it through memory and orchestration. More Powerful Passenger turns emergence and indirect responsibility into a civilization-scale simulation. Grounded Fire explores reconnection after emotional and technological distance.",
+        "The mediums are different because the questions need different forms. The archive exists to preserve those connections rather than flattening the work into one category."
+      ],
+      "incoming_relationships": []
     },
     {
       "id": "milestone:jarvis-alpha",
@@ -860,6 +1038,182 @@
           "path": "/projects/test-generation-platform.html",
           "entity_type": "project"
         }
+      ],
+      "incoming_relationships": []
+    },
+    {
+      "title": "Artifacts of Resilience — Endurance as a Record",
+      "slug": "artifacts-of-resilience-endurance",
+      "collection": "music-commentary",
+      "status": "album commentary",
+      "year": 2026,
+      "date": null,
+      "summary": "Artifacts of Resilience treats persistence, responsibility, recovery, and the cost of continuing as one connected body of work.",
+      "themes": [
+        "resilience",
+        "responsibility",
+        "persistence",
+        "recovery"
+      ],
+      "relationships": [
+        {
+          "type": "related_to",
+          "target": "album:artifacts-of-resilience",
+          "title": "Artifacts of Resilience",
+          "path": "/music/artifacts-of-resilience/",
+          "entity_type": "album"
+        },
+        {
+          "type": "related_to",
+          "target": "note:maintainability-over-hype",
+          "title": "Maintainability Over Hype",
+          "path": "/library/notes/maintainability-over-hype/",
+          "entity_type": "note"
+        }
+      ],
+      "id": "music-commentary:artifacts-of-resilience-endurance",
+      "type": "music-commentary",
+      "path": "/library/music-commentary/artifacts-of-resilience-endurance/",
+      "source": "content/music-commentary/artifacts-of-resilience-endurance.md",
+      "body": [
+        "Artifacts of Resilience is organized around endurance through difficult periods. Its thirteen tracks move through responsibility, emptiness, loyalty, repetition, self-recognition, and the decision to continue.",
+        "The album belongs beside the engineering archive rather than outside it. Both are concerned with what survives pressure, what has to be rebuilt, and what remains when persistence stops being abstract and becomes a daily practice."
+      ],
+      "incoming_relationships": []
+    },
+    {
+      "title": "Core Override — Identity in Digital Life",
+      "slug": "core-override-digital-life",
+      "collection": "music-commentary",
+      "status": "album commentary",
+      "year": 2026,
+      "date": null,
+      "summary": "Core Override follows technology, routine, communication, and personal agency through songs about modern connection and rebuilding.",
+      "themes": [
+        "technology",
+        "identity",
+        "digital relationships",
+        "personal agency"
+      ],
+      "relationships": [
+        {
+          "type": "related_to",
+          "target": "album:core-override",
+          "title": "Core Override",
+          "path": "/music/core-override/",
+          "entity_type": "album"
+        },
+        {
+          "type": "related_to",
+          "target": "video:used-to-be-easy",
+          "title": "Used To Be Easy — Video",
+          "path": "/music/core-override/",
+          "entity_type": "video"
+        },
+        {
+          "type": "related_to",
+          "target": "project:jarvis",
+          "title": "JARVIS",
+          "path": "/projects/jarvis.html",
+          "entity_type": "project"
+        }
+      ],
+      "id": "music-commentary:core-override-digital-life",
+      "type": "music-commentary",
+      "path": "/library/music-commentary/core-override-digital-life/",
+      "source": "content/music-commentary/core-override-digital-life.md",
+      "body": [
+        "Core Override is about technology and identity, but not technology as spectacle. The album looks at routine, digital relationships, modern communication, self-awareness, and the work of taking agency back.",
+        "Used To Be Easy opens that exploration through memory, nostalgia, distance, and connection. Its video project centers on the Walker and uses warm memory silhouettes to represent remembered human connection—not ghosts, and not a generic science-fiction effect."
+      ],
+      "incoming_relationships": []
+    },
+    {
+      "title": "Grounded Fire in Three Acts",
+      "slug": "grounded-fire-three-acts",
+      "collection": "music-commentary",
+      "status": "album commentary",
+      "year": 2026,
+      "date": null,
+      "summary": "Grounded Fire moves from disconnection through reactivation toward self-respect expressed with intensity rather than apology.",
+      "themes": [
+        "reconnection",
+        "disconnection",
+        "intensity",
+        "self-respect"
+      ],
+      "relationships": [
+        {
+          "type": "related_to",
+          "target": "album:grounded-fire",
+          "title": "Grounded Fire",
+          "path": "/music/grounded-fire/",
+          "entity_type": "album"
+        },
+        {
+          "type": "related_to",
+          "target": "album:core-override",
+          "title": "Core Override",
+          "path": "/music/core-override/",
+          "entity_type": "album"
+        }
+      ],
+      "id": "music-commentary:grounded-fire-three-acts",
+      "type": "music-commentary",
+      "path": "/library/music-commentary/grounded-fire-three-acts/",
+      "source": "content/music-commentary/grounded-fire-three-acts.md",
+      "body": [
+        "Grounded Fire is a thirteen-track concept album structured in three acts: Disconnection, Reactivation, and Self Respect Through Intensity.",
+        "The sequence begins in an idle state and moves through simulated warmth, distance, pulse, voltage, and the cost of refusing mistakes. By the title track and No Script, reconnection is no longer passive. It becomes a choice to be present without reducing depth to make it easier for someone else to accept."
+      ],
+      "incoming_relationships": []
+    },
+    {
+      "title": "Used To Be Easy — Memory, Not Ghosts",
+      "slug": "used-to-be-easy-memory-not-ghosts",
+      "collection": "music-commentary",
+      "status": "video commentary",
+      "year": 2026,
+      "date": null,
+      "summary": "The Walker and the warm memory silhouettes frame remembered connection without turning memory into a supernatural effect.",
+      "themes": [
+        "memory",
+        "nostalgia",
+        "distance",
+        "connection",
+        "visual language"
+      ],
+      "relationships": [
+        {
+          "type": "related_to",
+          "target": "track:core-override:used-to-be-easy",
+          "title": "Used To Be Easy",
+          "path": "/music/core-override/used-to-be-easy/",
+          "entity_type": "track"
+        },
+        {
+          "type": "related_to",
+          "target": "video:used-to-be-easy",
+          "title": "Used To Be Easy — Video",
+          "path": "/music/core-override/",
+          "entity_type": "video"
+        },
+        {
+          "type": "related_to",
+          "target": "album:core-override",
+          "title": "Core Override",
+          "path": "/music/core-override/",
+          "entity_type": "album"
+        }
+      ],
+      "id": "music-commentary:used-to-be-easy-memory-not-ghosts",
+      "type": "music-commentary",
+      "path": "/library/music-commentary/used-to-be-easy-memory-not-ghosts/",
+      "source": "content/music-commentary/used-to-be-easy-memory-not-ghosts.md",
+      "body": [
+        "Used To Be Easy centers on the Walker: a 36-year-old man with dark hair, light stubble, and an emotionally restrained presence. The character carries memory through observation rather than performance.",
+        "The warm silhouettes around him are memories of human connection. They are not ghosts. That distinction matters because the visual idea is about distance from a lived relationship, not a supernatural visitation.",
+        "Warmth belongs to remembered connection; restraint belongs to the present. The contrast gives nostalgia a physical language without making it sentimental or visually loud."
       ],
       "incoming_relationships": []
     },
@@ -924,10 +1278,79 @@
         },
         {
           "type": "referenced_by",
+          "target": "music-commentary:artifacts-of-resilience-endurance",
+          "title": "Artifacts of Resilience — Endurance as a Record",
+          "path": "/library/music-commentary/artifacts-of-resilience-endurance/",
+          "entity_type": "music-commentary"
+        },
+        {
+          "type": "referenced_by",
+          "target": "project-journal:dns-database-lifecycle-design",
+          "title": "DNS Database and Lifecycle-Focused Design",
+          "path": "/library/project-journals/dns-database-lifecycle-design/",
+          "entity_type": "project-journal"
+        },
+        {
+          "type": "referenced_by",
           "target": "album:artifacts-of-resilience",
           "title": "Artifacts of Resilience",
           "path": "/music/artifacts-of-resilience/",
           "entity_type": "album"
+        }
+      ]
+    },
+    {
+      "title": "Quality Is Designed, Not Inspected",
+      "slug": "quality-is-designed",
+      "collection": "notes",
+      "status": "living note",
+      "year": 2026,
+      "date": null,
+      "summary": "Quality begins in architecture, interfaces, feedback loops, and documentation—before a final test run can inspect the result.",
+      "themes": [
+        "software quality",
+        "test automation",
+        "architecture",
+        "maintainability"
+      ],
+      "relationships": [
+        {
+          "type": "related_to",
+          "target": "project:test-generation-platform",
+          "title": "Test Generation Platform",
+          "path": "/projects/test-generation-platform.html",
+          "entity_type": "project"
+        },
+        {
+          "type": "related_to",
+          "target": "project:dns-database",
+          "title": "DNS Database",
+          "path": "/projects/dns-database.html",
+          "entity_type": "project"
+        }
+      ],
+      "id": "note:quality-is-designed",
+      "type": "note",
+      "path": "/library/notes/quality-is-designed/",
+      "source": "content/notes/quality-is-designed.md",
+      "body": [
+        "Inspection can reveal a defect. It cannot retroactively make a system understandable.",
+        "Quality is designed through explicit boundaries, useful feedback, testable behavior, and documentation that preserves why the system works the way it does. Testing remains essential, but it is strongest when the architecture has made reliable behavior possible rather than accidental."
+      ],
+      "incoming_relationships": [
+        {
+          "type": "referenced_by",
+          "target": "project-journal:external-repositories-in-a-testing-ecosystem",
+          "title": "External Repositories in a Testing Ecosystem",
+          "path": "/library/project-journals/external-repositories-in-a-testing-ecosystem/",
+          "entity_type": "project-journal"
+        },
+        {
+          "type": "referenced_by",
+          "target": "project-journal:test-cases-to-playwright",
+          "title": "From Human Test Cases to Playwright",
+          "path": "/library/project-journals/test-cases-to-playwright/",
+          "entity_type": "project-journal"
         }
       ]
     },
@@ -937,38 +1360,15 @@
       "title": "DNS Database",
       "status": "LONG-RUNNING",
       "kind": "Backend system",
-      "summary": "A production Go service for ingesting, resolving, storing, and querying domain, IP, CNAME, and reverse-DNS relationships.",
-      "purpose": "Maintain a durable DNS intelligence store that can absorb large file-based inputs, refresh stale records, expose predictable query interfaces, and remain operable under sustained workloads.",
+      "summary": "A large Go backend shaped around lifecycle design, documentation, and the belief that software should remain understandable years later.",
+      "purpose": "Long-term engineering craftsmanship rather than novelty: explicit lifecycles, durable storage, documented decisions, and tests that make change safer.",
       "facts": [
-        "Modular Go service with 50+ tracked test files",
-        "RocksDB-backed persistent storage",
-        "Domain and reverse-DNS file ingestion",
-        "A, AAAA, and CNAME resolution workflows",
-        "Unix-socket and REST query interfaces",
-        "Prometheus monitoring and profiling support"
+        "Approximately 13,000 lines of Go",
+        "Approximately 90% test coverage",
+        "RocksDB-based storage",
+        "Extensive documentation",
+        "Lifecycle-focused design"
       ],
-      "ownership": "Created and architected nearly the entire DNS Database system, including its core package structure, storage model, ingestion and resolution flows, transport interfaces, lifecycle behavior, documentation, and test strategy. Later commits and maintenance by other contributors do not represent shared creation of the underlying system.",
-      "architecture": [
-        "Directory watchers turn domain and reverse-DNS files into bounded processing flows.",
-        "Resolver workers enrich records through DNS lookups with configurable retries and backoff.",
-        "RocksDB stores bidirectional domain, IP, CNAME, blacklist, and TLD relationships.",
-        "REST and Unix-socket servers expose the same query model to different consumers.",
-        "Configuration controls worker counts, channel buffers, retention, freshness, storage tuning, and shutdown behavior."
-      ],
-      "engineeringFocus": [
-        "Coordinate high-volume concurrent work without leaking goroutines or losing completion signals.",
-        "Keep related indexes consistent when records are updated, merged, deleted, or refreshed.",
-        "Separate ingestion, resolution, persistence, transport, and monitoring into testable packages.",
-        "Make long-lived operations observable and safely stoppable.",
-        "Document architecture and operating constraints so the system remains maintainable beyond its original implementation."
-      ],
-      "evidence": [
-        "More than 130 tracked source and support files across server, client, storage, resolver, watcher, monitoring, and configuration packages.",
-        "Unit, integration, race-oriented, and stress-oriented test suites.",
-        "Module-level architecture documentation and a detailed operator README.",
-        "Containerized build and validation flow with linting, security checks, race detection, coverage, and profiling."
-      ],
-      "disclosure": "Source code, internal package names, infrastructure addresses, production sizing, and organization-specific operating details are intentionally not published.",
       "technologies": [
         "Go",
         "RocksDB"
@@ -997,6 +1397,31 @@
           "entity_type": "note"
         }
       ],
+      "overview": [
+        "DNS Database is the clearest engineering record of sustained work in this archive: a Go backend of approximately 13,000 lines, backed by RocksDB and supported by extensive documentation and roughly 90 percent test coverage.",
+        "Its defining concern is lifecycle design. Storage, behavior, tests, and documentation are treated as parts of one system that must remain understandable after the original implementation context has faded."
+      ],
+      "architecture": [
+        {
+          "label": "Application core",
+          "detail": "A substantial Go backend organized around explicit, lifecycle-focused behavior."
+        },
+        {
+          "label": "Persistence",
+          "detail": "RocksDB provides the storage foundation and makes data lifecycle decisions a first-class architectural concern."
+        },
+        {
+          "label": "Confidence",
+          "detail": "Approximately 90% test coverage supports change, while extensive documentation preserves intent beyond the code."
+        }
+      ],
+      "concerns": [
+        "Data lifecycle and persistence",
+        "Safe change over a long project life",
+        "Documentation as part of architecture",
+        "Tests as maintained design knowledge"
+      ],
+      "represents": "Long-term engineering craftsmanship: not only making a backend work, but making its behavior and history possible to understand years later.",
       "incoming_relationships": [
         {
           "type": "referenced_by",
@@ -1011,6 +1436,20 @@
           "title": "Maintainability Over Hype",
           "path": "/library/notes/maintainability-over-hype/",
           "entity_type": "note"
+        },
+        {
+          "type": "referenced_by",
+          "target": "note:quality-is-designed",
+          "title": "Quality Is Designed, Not Inspected",
+          "path": "/library/notes/quality-is-designed/",
+          "entity_type": "note"
+        },
+        {
+          "type": "referenced_by",
+          "target": "project-journal:dns-database-lifecycle-design",
+          "title": "DNS Database and Lifecycle-Focused Design",
+          "path": "/library/project-journals/dns-database-lifecycle-design/",
+          "entity_type": "project-journal"
         }
       ]
     },
@@ -1020,36 +1459,13 @@
       "title": "External Playwright Adapter",
       "status": "ACTIVE",
       "kind": "Integration",
-      "summary": "An isolated adapter that lets independently owned Playwright suites participate in shared execution, evidence, and test-management workflows.",
-      "purpose": "Let teams keep specialized tests beside their own code without importing framework internals or weakening the canonical DSL-based release gate.",
+      "summary": "Allows external repositories to participate in a larger testing ecosystem.",
+      "purpose": "A pragmatic boundary: teams can keep tests near their own code while still taking part in shared execution and reporting workflows.",
       "facts": [
-        "One governed source directory maps to one managed test case",
-        "Repository, ref, and path validation before execution",
-        "Aggregates multiple Playwright specs into one managed result",
-        "Synthetic JUnit output carries source revision and authority metadata",
-        "Dry-run-first synchronization for case metadata"
+        "Designed for external repositories",
+        "Connects independent test suites",
+        "Part of a broader testing ecosystem"
       ],
-      "ownership": "Sole designer and implementer of the external Playwright adapter, including repository synchronization, path validation, isolated dependency installation, execution aggregation, result mapping, and CI-safe source references.",
-      "architecture": [
-        "External cases are separated before canonical DSL generation begins.",
-        "The runtime validates a governed repository, revision, relative path, and required spec files.",
-        "External suites install and use their own dependencies instead of importing framework internals.",
-        "Multiple contained Playwright tests are reduced to one authoritative managed-case outcome.",
-        "Synthetic JUnit records preserve source path, revision, commit, and execution authority."
-      ],
-      "engineeringFocus": [
-        "Create a removable integration boundary that does not contaminate the core generator.",
-        "Prevent test-management content from selecting arbitrary repositories or escaping configured roots.",
-        "Define deterministic semantics for failed, errored, skipped, and empty external suites.",
-        "Keep metadata synchronization reviewable through dry-run, strict validation, and explicit apply modes."
-      ],
-      "evidence": [
-        "Dedicated adapter documentation and focused automated tests.",
-        "Explicit isolation and removal contracts.",
-        "Source revision metadata travels with generated execution evidence.",
-        "CI and local execution use the same orchestration path."
-      ],
-      "disclosure": "Repository addresses, branch policies, job-token configuration, case metadata, and product-specific tests are private.",
       "technologies": [
         "Playwright",
         "TypeScript",
@@ -1072,6 +1488,31 @@
           "entity_type": "project"
         }
       ],
+      "overview": [
+        "The External Playwright Adapter is the pragmatic edge of the larger test-generation ecosystem. It exists so repositories outside the central system can participate in shared testing workflows.",
+        "Its significance is architectural rather than visual: integration should respect the boundary of the external repository instead of forcing every test suite into one ownership model."
+      ],
+      "architecture": [
+        {
+          "label": "External ownership",
+          "detail": "Tests can remain close to the repositories and teams responsible for them."
+        },
+        {
+          "label": "Shared participation",
+          "detail": "Independent Playwright suites can take part in the broader execution and reporting ecosystem."
+        },
+        {
+          "label": "Repeatability",
+          "detail": "TypeScript, Playwright, and Docker form the known technical context for the adapter."
+        }
+      ],
+      "concerns": [
+        "Repository boundaries",
+        "Pragmatic interoperability",
+        "Independent test suites",
+        "Shared execution without centralizing everything"
+      ],
+      "represents": "Pragmatic integration: a small boundary component that makes a larger system usable in the real world.",
       "incoming_relationships": [
         {
           "type": "referenced_by",
@@ -1079,29 +1520,22 @@
           "title": "Test Generation Platform",
           "path": "/projects/test-generation-platform.html",
           "entity_type": "project"
+        },
+        {
+          "type": "referenced_by",
+          "target": "project-journal:external-repositories-in-a-testing-ecosystem",
+          "title": "External Repositories in a Testing Ecosystem",
+          "path": "/library/project-journals/external-repositories-in-a-testing-ecosystem/",
+          "entity_type": "project-journal"
+        },
+        {
+          "type": "referenced_by",
+          "target": "project-journal:test-cases-to-playwright",
+          "title": "From Human Test Cases to Playwright",
+          "path": "/library/project-journals/test-cases-to-playwright/",
+          "entity_type": "project-journal"
         }
       ]
-    },
-    {
-      "slug": "goboot",
-      "path": "",
-      "title": "GoBoot",
-      "status": "CURRENT PRIORITY",
-      "kind": "Engineering work",
-      "summary": "A current area of focus. The public archive will expand when there is stable context worth preserving.",
-      "purpose": "Listed honestly as current work without inventing a public specification before one exists.",
-      "facts": [],
-      "technologies": [
-        "Go"
-      ],
-      "themes": [
-        "engineering"
-      ],
-      "featured": false,
-      "id": "project:goboot",
-      "type": "project",
-      "relationships": [],
-      "incoming_relationships": []
     },
     {
       "slug": "jarvis",
@@ -1158,6 +1592,35 @@
           "entity_type": "album"
         }
       ],
+      "overview": [
+        "JARVIS is a personal orchestration platform for reducing context switching across software projects, memory, documentation, automation, and creative work.",
+        "The project is where several recurring concerns converge: preserving context, connecting records, letting automation carry work forward, and keeping human responsibility visible at consequential decisions."
+      ],
+      "architecture": [
+        {
+          "label": "Orchestration",
+          "detail": "LangGraph and LiteLLM are part of the planned foundation for coordinated workflows and model access."
+        },
+        {
+          "label": "Service and interface",
+          "detail": "FastAPI and React are planned as the service and interaction layers."
+        },
+        {
+          "label": "Memory and durable data",
+          "detail": "ChromaDB and PostgreSQL are planned for retrieval-oriented memory and structured persistence."
+        },
+        {
+          "label": "Control principle",
+          "detail": "Autonomous Until The Gate allows routine work to advance while explicit human gates protect consequential choices."
+        }
+      ],
+      "concerns": [
+        "Reducing context switching",
+        "Connecting memory and documentation",
+        "Useful autonomy with visible limits",
+        "Keeping creative and engineering work in one understandable context"
+      ],
+      "represents": "The convergence of systems thinking across domains, with autonomy treated as a responsibility and architecture problem rather than a novelty.",
       "incoming_relationships": [
         {
           "type": "referenced_by",
@@ -1182,6 +1645,27 @@
         },
         {
           "type": "referenced_by",
+          "target": "article:systems-stories-and-the-same-curiosity",
+          "title": "Systems, Stories, and the Same Curiosity",
+          "path": "/library/articles/systems-stories-and-the-same-curiosity/",
+          "entity_type": "article"
+        },
+        {
+          "type": "referenced_by",
+          "target": "music-commentary:core-override-digital-life",
+          "title": "Core Override — Identity in Digital Life",
+          "path": "/library/music-commentary/core-override-digital-life/",
+          "entity_type": "music-commentary"
+        },
+        {
+          "type": "referenced_by",
+          "target": "project-journal:autonomous-until-the-gate",
+          "title": "Autonomous Until the Gate",
+          "path": "/library/project-journals/autonomous-until-the-gate/",
+          "entity_type": "project-journal"
+        },
+        {
+          "type": "referenced_by",
           "target": "album:core-override",
           "title": "Core Override",
           "path": "/music/core-override/",
@@ -1195,38 +1679,14 @@
       "title": "Test Generation Platform",
       "status": "ACTIVE",
       "kind": "Test automation",
-      "summary": "A company-wide QA platform that turns reviewable test contracts into deterministic Playwright execution and evidence.",
-      "purpose": "Make release-gate intent understandable to humans while keeping generation, execution, scheduling, and result reporting repeatable enough for CI.",
+      "summary": "Transforms human-written test cases into executable Playwright automation.",
+      "purpose": "Bridge the language people use to describe quality with the automation systems used to verify it, without making either side incidental.",
       "facts": [
-        "KiwiTCMS to DSL to IR to Playwright pipeline",
-        "Schema-driven command contracts and selector profiles",
-        "Deterministic TypeScript generation with Jinja2",
-        "Lane-aware parallel execution",
-        "JUnit, HTML, trace, and per-case video evidence",
-        "Shared Docker runtime for local, CI, and interactive use"
+        "Human-readable cases originate in KiwiTCMS",
+        "Automation is generated for Playwright",
+        "Templates keep generated output understandable",
+        "Docker supports repeatable environments"
       ],
-      "ownership": "Sole creator and architect of the Playwright QA platform. Designed and implemented the generator, runtime orchestration, KiwiTCMS integration, DSL and selector contracts, CI behavior, evidence handling, scheduling, documentation, and external-case integration.",
-      "architecture": [
-        "KiwiTCMS holds intended coverage and human-readable case contracts.",
-        "Normalization and schema-driven mapping translate case text into an explicit intermediate representation.",
-        "Jinja2 templates render understandable Playwright TypeScript rather than opaque runtime instructions.",
-        "Profile inheritance composes shared, product-specific, and legacy DSL, selector, and runtime layers.",
-        "A single containerized entrypoint coordinates export, lint, generation, execution, reporting, traces, and interactive debugging."
-      ],
-      "engineeringFocus": [
-        "Keep the same input deterministic across normalization, mapping, rendering, and execution.",
-        "Reject ambiguous test language through lint modes, typed selector semantics, and contract tests.",
-        "Support multiple products without copying the generator or weakening the shared schema.",
-        "Schedule shared-user cases safely while preserving parallelism for independent cases.",
-        "Preserve useful evidence and map terminal test outcomes back into the test-management system."
-      ],
-      "evidence": [
-        "Roughly 14,000 lines across Python, TypeScript, shell orchestration, templates, and integration tooling.",
-        "More than 20 focused generator contract-test modules plus integration-library tests.",
-        "Dedicated documentation for operators, stakeholders, DSL authors, schema contracts, selectors, troubleshooting, and adapters.",
-        "Dry-run and strict lint paths allow case authors and CI to validate contracts before execution."
-      ],
-      "disclosure": "The implementation, product-specific selectors, test cases, internal endpoints, and organization-specific CI configuration remain private. The architecture and engineering principles are described at a system level.",
       "technologies": [
         "KiwiTCMS",
         "Playwright",
@@ -1266,6 +1726,35 @@
           "entity_type": "project"
         }
       ],
+      "overview": [
+        "The Test Generation Platform addresses the distance between a test case written for people and automation written for execution. Human-readable cases originate in KiwiTCMS and are transformed toward executable Playwright tests.",
+        "The work combines Python, TypeScript, Docker, Jinja2, KiwiTCMS, and Playwright. The central challenge is preserving test intent while moving between human and executable representations."
+      ],
+      "architecture": [
+        {
+          "label": "Human source",
+          "detail": "KiwiTCMS keeps test intent in a form that remains readable and maintainable by people."
+        },
+        {
+          "label": "Transformation",
+          "detail": "Python and Jinja2 participate in producing understandable automation rather than opaque generated output."
+        },
+        {
+          "label": "Execution",
+          "detail": "Playwright and TypeScript provide the browser-automation target; Docker supports repeatable environments."
+        },
+        {
+          "label": "Extension boundary",
+          "detail": "The External Playwright Adapter lets independent repositories participate without erasing their ownership boundaries."
+        }
+      ],
+      "concerns": [
+        "Preserving intent during generation",
+        "Readable generated automation",
+        "Repeatable execution environments",
+        "Integration without unnecessary coupling"
+      ],
+      "represents": "A bridge between how people describe quality and how systems execute it.",
       "incoming_relationships": [
         {
           "type": "referenced_by",
@@ -1294,141 +1783,226 @@
           "title": "Maintainability Over Hype",
           "path": "/library/notes/maintainability-over-hype/",
           "entity_type": "note"
+        },
+        {
+          "type": "referenced_by",
+          "target": "note:quality-is-designed",
+          "title": "Quality Is Designed, Not Inspected",
+          "path": "/library/notes/quality-is-designed/",
+          "entity_type": "note"
+        },
+        {
+          "type": "referenced_by",
+          "target": "project-journal:autonomous-until-the-gate",
+          "title": "Autonomous Until the Gate",
+          "path": "/library/project-journals/autonomous-until-the-gate/",
+          "entity_type": "project-journal"
+        },
+        {
+          "type": "referenced_by",
+          "target": "project-journal:external-repositories-in-a-testing-ecosystem",
+          "title": "External Repositories in a Testing Ecosystem",
+          "path": "/library/project-journals/external-repositories-in-a-testing-ecosystem/",
+          "entity_type": "project-journal"
+        },
+        {
+          "type": "referenced_by",
+          "target": "project-journal:test-cases-to-playwright",
+          "title": "From Human Test Cases to Playwright",
+          "path": "/library/project-journals/test-cases-to-playwright/",
+          "entity_type": "project-journal"
         }
       ]
     },
     {
-      "id": "repo:it-timo:goboot",
-      "type": "repository",
-      "name": "goboot",
-      "title": "goboot",
-      "path": "https://github.com/it-timo/goboot",
-      "description": "Modern Go project generator for CLI, REST, and backend tools. Batteries included: clean structure, Docker, CI, and editor presets — ready in seconds.",
-      "summary": "Modern Go project generator for CLI, REST, and backend tools. Batteries included: clean structure, Docker, CI, and editor presets — ready in seconds.",
-      "language": "Go",
-      "languages": [
-        "Go",
-        "Go Template",
-        "Shell",
-        "Makefile",
-        "Dockerfile"
-      ],
-      "topics": [
-        "boilerplate",
-        "ci-template",
-        "clean-architecture",
-        "cli",
-        "codegen",
-        "go",
-        "go-cli",
-        "goboot",
-        "golang",
-        "golang-template",
-        "linting",
-        "makefile",
-        "modular",
-        "precommit",
-        "project-generator",
-        "scaffolding",
-        "scripts",
-        "taskfile"
-      ],
+      "title": "Autonomous Until the Gate",
+      "slug": "autonomous-until-the-gate",
+      "collection": "project-journals",
+      "status": "alpha principle",
+      "year": 2026,
+      "date": null,
+      "summary": "JARVIS should reduce context switching and carry work forward autonomously, while preserving explicit human gates for consequential decisions.",
       "themes": [
-        "boilerplate",
-        "ci-template",
-        "clean-architecture",
-        "cli",
-        "codegen",
-        "go",
-        "go-cli",
-        "goboot",
-        "golang",
-        "golang-template",
-        "linting",
-        "makefile",
-        "modular",
-        "precommit",
-        "project-generator",
-        "scaffolding",
-        "scripts",
-        "taskfile"
+        "orchestration",
+        "memory",
+        "automation",
+        "human agency"
       ],
-      "updated_at": "2026-05-25T20:38:45Z",
-      "created_at": "2025-05-21T19:58:58Z",
-      "pushed_at": "2026-05-25T20:42:47Z",
-      "url": "https://github.com/it-timo/goboot",
-      "readme_excerpt": "goboot A modular, versioned scaffold for reproducible Go project generation. 📦 What is goboot? goboot is a deterministic scaffolding tool for Go repositories. It focuses on explicit, layered project setup that stays maintainable as projects grow. It is not a framework or IDE. It targets teams that want reproducible output, clear service boundaries, and auditable generation behavior. 📁 Current State v0.2.0 is the…",
-      "metrics": {
-        "stars": 5,
-        "forks": 0,
-        "open_issues": 0,
-        "size_kb": 734
-      },
-      "featured": false,
-      "fork": false,
-      "archived": false,
-      "relationships": [],
+      "relationships": [
+        {
+          "type": "related_to",
+          "target": "project:jarvis",
+          "title": "JARVIS",
+          "path": "/projects/jarvis.html",
+          "entity_type": "project"
+        },
+        {
+          "type": "related_to",
+          "target": "project:test-generation-platform",
+          "title": "Test Generation Platform",
+          "path": "/projects/test-generation-platform.html",
+          "entity_type": "project"
+        },
+        {
+          "type": "related_to",
+          "target": "article:architecture-is-communication",
+          "title": "Architecture Is Communication",
+          "path": "/library/articles/architecture-is-communication/",
+          "entity_type": "article"
+        }
+      ],
+      "id": "project-journal:autonomous-until-the-gate",
+      "type": "project-journal",
+      "path": "/library/project-journals/autonomous-until-the-gate/",
+      "source": "content/project-journals/autonomous-until-the-gate.md",
+      "body": [
+        "JARVIS is a personal orchestration platform intended to connect projects, memory, documentation, automation, and creative work. The unifying principle is Autonomous Until the Gate.",
+        "Automation should be able to gather context, prepare work, and advance routine processes. Consequential choices still need visible boundaries where human judgment takes responsibility. The gate is not a failure of autonomy; it is the architecture that makes autonomy trustworthy."
+      ],
       "incoming_relationships": []
     },
     {
-      "id": "repo:it-timo:Homepage",
-      "type": "repository",
-      "name": "Homepage",
-      "title": "Homepage",
-      "path": "https://github.com/it-timo/Homepage",
-      "description": "",
-      "summary": "Homepage",
-      "language": "HTML",
-      "languages": [
-        "HTML",
-        "JavaScript"
+      "title": "DNS Database and Lifecycle-Focused Design",
+      "slug": "dns-database-lifecycle-design",
+      "collection": "project-journals",
+      "status": "project record",
+      "year": 2026,
+      "date": null,
+      "summary": "What a large Go backend taught me about tests, documentation, storage lifecycles, and engineering for the person who returns later.",
+      "themes": [
+        "Go",
+        "lifecycle design",
+        "testing",
+        "documentation",
+        "long-term engineering"
       ],
-      "topics": [],
-      "themes": [],
-      "updated_at": "2026-06-09T18:55:52Z",
-      "created_at": "2026-06-09T18:46:01Z",
-      "pushed_at": "2026-06-09T22:47:08Z",
-      "url": "https://github.com/it-timo/Homepage",
-      "readme_excerpt": "Homepage",
-      "metrics": {
-        "stars": 0,
-        "forks": 0,
-        "open_issues": 1,
-        "size_kb": 135
-      },
-      "featured": false,
-      "fork": false,
-      "archived": false,
-      "relationships": [],
+      "relationships": [
+        {
+          "type": "related_to",
+          "target": "project:dns-database",
+          "title": "DNS Database",
+          "path": "/projects/dns-database.html",
+          "entity_type": "project"
+        },
+        {
+          "type": "related_to",
+          "target": "article:architecture-is-communication",
+          "title": "Architecture Is Communication",
+          "path": "/library/articles/architecture-is-communication/",
+          "entity_type": "article"
+        },
+        {
+          "type": "related_to",
+          "target": "note:maintainability-over-hype",
+          "title": "Maintainability Over Hype",
+          "path": "/library/notes/maintainability-over-hype/",
+          "entity_type": "note"
+        }
+      ],
+      "id": "project-journal:dns-database-lifecycle-design",
+      "type": "project-journal",
+      "path": "/library/project-journals/dns-database-lifecycle-design/",
+      "source": "content/project-journals/dns-database-lifecycle-design.md",
+      "body": [
+        "DNS Database is a large Go backend built around RocksDB storage, extensive documentation, and roughly ninety percent test coverage. Its importance in this archive is not the line count alone. It is the sustained attention paid to the lifecycle of data and to making the system understandable after the initial implementation period.",
+        "The project represents a recurring engineering standard: architecture should communicate intent, tests should preserve behavior, and documentation should reduce the amount of history a future maintainer has to reconstruct."
+      ],
       "incoming_relationships": []
     },
     {
-      "id": "repo:it-timo:it-timo.github.io",
-      "type": "repository",
-      "name": "it-timo.github.io",
-      "title": "it-timo.github.io",
-      "path": "https://github.com/it-timo/it-timo.github.io",
-      "description": "",
-      "summary": "it-timo.github.io",
-      "language": "",
-      "languages": [],
-      "topics": [],
-      "themes": [],
-      "updated_at": "2020-12-15T09:51:01Z",
-      "created_at": "2020-12-15T09:50:56Z",
-      "pushed_at": "2020-12-15T09:50:59Z",
-      "url": "https://github.com/it-timo/it-timo.github.io",
-      "readme_excerpt": "it-timo.github.io",
-      "metrics": {
-        "stars": 0,
-        "forks": 0,
-        "open_issues": 0,
-        "size_kb": 0
-      },
-      "featured": false,
-      "fork": false,
-      "archived": false,
-      "relationships": [],
+      "title": "External Repositories in a Testing Ecosystem",
+      "slug": "external-repositories-in-a-testing-ecosystem",
+      "collection": "project-journals",
+      "status": "project record",
+      "year": 2026,
+      "date": null,
+      "summary": "The External Playwright Adapter treats repository ownership as an architectural boundary instead of an inconvenience to remove.",
+      "themes": [
+        "Playwright",
+        "integration",
+        "repository boundaries",
+        "test automation"
+      ],
+      "relationships": [
+        {
+          "type": "related_to",
+          "target": "project:external-playwright-adapter",
+          "title": "External Playwright Adapter",
+          "path": "/projects/external-playwright-adapter.html",
+          "entity_type": "project"
+        },
+        {
+          "type": "related_to",
+          "target": "project:test-generation-platform",
+          "title": "Test Generation Platform",
+          "path": "/projects/test-generation-platform.html",
+          "entity_type": "project"
+        },
+        {
+          "type": "related_to",
+          "target": "note:quality-is-designed",
+          "title": "Quality Is Designed, Not Inspected",
+          "path": "/library/notes/quality-is-designed/",
+          "entity_type": "note"
+        }
+      ],
+      "id": "project-journal:external-repositories-in-a-testing-ecosystem",
+      "type": "project-journal",
+      "path": "/library/project-journals/external-repositories-in-a-testing-ecosystem/",
+      "source": "content/project-journals/external-repositories-in-a-testing-ecosystem.md",
+      "body": [
+        "A shared testing ecosystem does not require every test to live in one repository. External codebases have their own ownership, release rhythm, and context. An integration is more useful when it acknowledges those boundaries instead of hiding them.",
+        "The External Playwright Adapter gives independent repositories a way to participate in the broader automation system. Its role is intentionally pragmatic: connect external Playwright work to shared execution and reporting while allowing tests to remain close to the code and people responsible for them.",
+        "This is also a quality decision. A boundary that remains explicit is easier to document, test, and change than an integration that relies on invisible coupling."
+      ],
+      "incoming_relationships": []
+    },
+    {
+      "title": "From Human Test Cases to Playwright",
+      "slug": "test-cases-to-playwright",
+      "collection": "project-journals",
+      "status": "active project record",
+      "year": 2026,
+      "date": null,
+      "summary": "The Test Generation Platform explores how human-readable KiwiTCMS cases can become executable Playwright automation without losing their intent.",
+      "themes": [
+        "test automation",
+        "Playwright",
+        "KiwiTCMS",
+        "Python",
+        "TypeScript"
+      ],
+      "relationships": [
+        {
+          "type": "related_to",
+          "target": "project:test-generation-platform",
+          "title": "Test Generation Platform",
+          "path": "/projects/test-generation-platform.html",
+          "entity_type": "project"
+        },
+        {
+          "type": "related_to",
+          "target": "project:external-playwright-adapter",
+          "title": "External Playwright Adapter",
+          "path": "/projects/external-playwright-adapter.html",
+          "entity_type": "project"
+        },
+        {
+          "type": "related_to",
+          "target": "note:quality-is-designed",
+          "title": "Quality Is Designed, Not Inspected",
+          "path": "/library/notes/quality-is-designed/",
+          "entity_type": "note"
+        }
+      ],
+      "id": "project-journal:test-cases-to-playwright",
+      "type": "project-journal",
+      "path": "/library/project-journals/test-cases-to-playwright/",
+      "source": "content/project-journals/test-cases-to-playwright.md",
+      "body": [
+        "The Test Generation Platform connects human-written test cases with executable Playwright automation. KiwiTCMS remains the human-readable source; Python, TypeScript, Docker, and Jinja2 form the path toward repeatable execution.",
+        "The difficult part is not simply emitting code. It is preserving intent while moving between representations, and allowing external repositories to participate without forcing every codebase into the same shape. The External Playwright Adapter exists as the pragmatic integration point for that larger testing ecosystem."
+      ],
       "incoming_relationships": []
     },
     {
@@ -1436,11 +2010,12 @@
       "slug": "after-the-pulse",
       "title": "After The Pulse",
       "path": "/music/grounded-fire/after-the-pulse/",
-      "audio": "/assets/music/grounded-fire/13_After_the_Pulse.flac",
-      "cover": "/assets/music/grounded-fire/13_After_the_Pulse.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/grounded-fire/13_After_The_Pulse.flac",
+      "cover": "/assets/music/grounded-fire/13_After_The_Pulse.png",
+      "lyrics": "/assets/music/grounded-fire/13_After_The_Pulse.lrc",
+      "duration_seconds": 262.48,
+      "duration": "4:22",
+      "media_deployed_externally": false,
       "previous": {
         "title": "No Script",
         "path": "/music/grounded-fire/no-script/"
@@ -1455,8 +2030,8 @@
         "intensity",
         "self-respect"
       ],
-      "status": "catalogued",
-      "year": null,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -1482,11 +2057,12 @@
       "slug": "all-the-right-lies",
       "title": "All The Right Lies",
       "path": "/music/core-override/all-the-right-lies/",
-      "audio": "/assets/music/core-override/03_All_the_right_lies.flac",
-      "cover": "/assets/music/core-override/03_All_the_right_lies.png",
+      "audio": "/assets/music/core-override/03_All_The_Right_Lies.flac",
+      "cover": "/assets/music/core-override/03_All_The_Right_Lies.png",
       "lyrics": "/assets/music/core-override/03_All_The_Right_Lies.lrc",
-      "duration_seconds": null,
-      "duration": null,
+      "duration_seconds": 229.2,
+      "duration": "3:49",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Swipe Ghost Repeat",
         "path": "/music/core-override/swipe-ghost-repeat/"
@@ -1533,11 +2109,12 @@
       "slug": "built-for-more-stuck-on-empty",
       "title": "Built For More Stuck On Empty",
       "path": "/music/artifacts-of-resilience/built-for-more-stuck-on-empty/",
-      "audio": "/assets/music/artifacts-of-resilience/08_Built_for_More_Stuck_on_Empty.flac",
-      "cover": "/assets/music/artifacts-of-resilience/08_Built_for_More_Stuck_on_Empty.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/artifacts-of-resilience/08_Built_For_More_Stuck_On_Empty.flac",
+      "cover": "/assets/music/artifacts-of-resilience/08_Built_For_More_Stuck_On_Empty.png",
+      "lyrics": "/assets/music/artifacts-of-resilience/08_Built_For_More_Stuck_On_Empty.lrc",
+      "duration_seconds": 249.88,
+      "duration": "4:10",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Late Bloom",
         "path": "/music/artifacts-of-resilience/late-bloom/"
@@ -1555,8 +2132,8 @@
         "persistence",
         "recovery"
       ],
-      "status": "catalogued",
-      "year": 2025,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -1582,11 +2159,12 @@
       "slug": "built-from-scraps",
       "title": "Built From Scraps",
       "path": "/music/core-override/built-from-scraps/",
-      "audio": "/assets/music/core-override/13_Built_from_scraps.flac",
-      "cover": "/assets/music/core-override/13_Built_from_scraps.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/core-override/13_Built_From_Scraps.flac",
+      "cover": "/assets/music/core-override/13_Built_From_Scraps.png",
+      "lyrics": "/assets/music/core-override/13_Built_From_Scraps.lrc",
+      "duration_seconds": 264.32,
+      "duration": "4:24",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Burn The Night Into Me",
         "path": "/music/core-override/burn-the-night-into-me/"
@@ -1630,11 +2208,12 @@
       "slug": "burn-the-night-into-me",
       "title": "Burn The Night Into Me",
       "path": "/music/core-override/burn-the-night-into-me/",
-      "audio": "/assets/music/core-override/12_Burn_the_night_into_me.flac",
-      "cover": "/assets/music/core-override/12_Burn_the_night_into_me.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/core-override/12_Burn_The_Night_Into_Me.flac",
+      "cover": "/assets/music/core-override/12_Burn_The_Night_Into_Me.png",
+      "lyrics": "/assets/music/core-override/12_Burn_The_Night_Into_Me.lrc",
+      "duration_seconds": 204.84,
+      "duration": "3:25",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Static Noise And Cold Coffee",
         "path": "/music/core-override/static-noise-and-cold-coffee/"
@@ -1683,9 +2262,10 @@
       "path": "/music/grounded-fire/chemical-voltage/",
       "audio": "/assets/music/grounded-fire/07_Chemical_Voltage.flac",
       "cover": "/assets/music/grounded-fire/07_Chemical_Voltage.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "lyrics": "/assets/music/grounded-fire/07_Chemical_Voltage.lrc",
+      "duration_seconds": 279.88,
+      "duration": "4:40",
+      "media_deployed_externally": false,
       "previous": {
         "title": "No More Careful",
         "path": "/music/grounded-fire/no-more-careful/"
@@ -1703,8 +2283,8 @@
         "intensity",
         "self-respect"
       ],
-      "status": "catalogued",
-      "year": null,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -1732,9 +2312,10 @@
       "path": "/music/grounded-fire/grounded-fire/",
       "audio": "/assets/music/grounded-fire/11_Grounded_Fire.flac",
       "cover": "/assets/music/grounded-fire/11_Grounded_Fire.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "lyrics": "/assets/music/grounded-fire/11_Grounded_Fire.lrc",
+      "duration_seconds": 289.92,
+      "duration": "4:50",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Unapologetic Depth",
         "path": "/music/grounded-fire/unapologetic-depth/"
@@ -1752,8 +2333,8 @@
         "intensity",
         "self-respect"
       ],
-      "status": "catalogued",
-      "year": null,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -1779,11 +2360,12 @@
       "slug": "i-am-the-voice-in-your-gps",
       "title": "I Am The Voice In Your GPS",
       "path": "/music/core-override/i-am-the-voice-in-your-gps/",
-      "audio": "/assets/music/core-override/06_I_am_the_voice_in_your_GPS.flac",
-      "cover": "/assets/music/core-override/06_I_am_the_voice_in_your_GPS.png",
+      "audio": "/assets/music/core-override/06_I_Am_The_Voice_In_Your_GPS.flac",
+      "cover": "/assets/music/core-override/06_I_Am_The_Voice_In_Your_GPS.png",
       "lyrics": "/assets/music/core-override/06_I_Am_The_Voice_In_Your_GPS.lrc",
-      "duration_seconds": null,
-      "duration": null,
+      "duration_seconds": 224.8,
+      "duration": "3:45",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Velvet Lies",
         "path": "/music/core-override/velvet-lies/"
@@ -1830,11 +2412,12 @@
       "slug": "i-still-look",
       "title": "I Still Look",
       "path": "/music/artifacts-of-resilience/i-still-look/",
-      "audio": "/assets/music/artifacts-of-resilience/01_I_still_look.flac",
-      "cover": "/assets/music/artifacts-of-resilience/01_I_still_look.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/artifacts-of-resilience/01_I_Still_Look.flac",
+      "cover": "/assets/music/artifacts-of-resilience/01_I_Still_Look.png",
+      "lyrics": "/assets/music/artifacts-of-resilience/01_I_Still_Look.lrc",
+      "duration_seconds": 257.8,
+      "duration": "4:18",
+      "media_deployed_externally": false,
       "previous": null,
       "next": {
         "title": "No Echo",
@@ -1849,8 +2432,8 @@
         "persistence",
         "recovery"
       ],
-      "status": "catalogued",
-      "year": 2025,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -1878,9 +2461,10 @@
       "path": "/music/grounded-fire/idle-state/",
       "audio": "/assets/music/grounded-fire/01_Idle_State.flac",
       "cover": "/assets/music/grounded-fire/01_Idle_State.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "lyrics": "/assets/music/grounded-fire/01_Idle_State.lrc",
+      "duration_seconds": 276.12,
+      "duration": "4:36",
+      "media_deployed_externally": false,
       "previous": null,
       "next": {
         "title": "Simulated Warmth",
@@ -1895,8 +2479,8 @@
         "intensity",
         "self-respect"
       ],
-      "status": "catalogued",
-      "year": null,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -1922,11 +2506,12 @@
       "slug": "it-was-me",
       "title": "It Was Me",
       "path": "/music/artifacts-of-resilience/it-was-me/",
-      "audio": "/assets/music/artifacts-of-resilience/12_It_was_me.flac",
-      "cover": "/assets/music/artifacts-of-resilience/12_It_was_me.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/artifacts-of-resilience/12_It_Was_Me.flac",
+      "cover": "/assets/music/artifacts-of-resilience/12_It_Was_Me.png",
+      "lyrics": "/assets/music/artifacts-of-resilience/12_It_Was_Me.lrc",
+      "duration_seconds": 244.96,
+      "duration": "4:05",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Trapped Inside",
         "path": "/music/artifacts-of-resilience/trapped-inside/"
@@ -1944,8 +2529,8 @@
         "persistence",
         "recovery"
       ],
-      "status": "catalogued",
-      "year": 2025,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -1971,11 +2556,12 @@
       "slug": "late-bloom",
       "title": "Late Bloom",
       "path": "/music/artifacts-of-resilience/late-bloom/",
-      "audio": "/assets/music/artifacts-of-resilience/07_Late_bloom.flac",
-      "cover": "/assets/music/artifacts-of-resilience/07_Late_bloom.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/artifacts-of-resilience/07_Late_Bloom.flac",
+      "cover": "/assets/music/artifacts-of-resilience/07_Late_Bloom.png",
+      "lyrics": "/assets/music/artifacts-of-resilience/07_Late_Bloom.lrc",
+      "duration_seconds": 269.4,
+      "duration": "4:29",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Where It Lands",
         "path": "/music/artifacts-of-resilience/where-it-lands/"
@@ -1993,8 +2579,8 @@
         "persistence",
         "recovery"
       ],
-      "status": "catalogued",
-      "year": 2025,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -2020,11 +2606,12 @@
       "slug": "loyal-to-a-fault",
       "title": "Loyal To A Fault",
       "path": "/music/artifacts-of-resilience/loyal-to-a-fault/",
-      "audio": "/assets/music/artifacts-of-resilience/09_Loyal_to_a_Fault.flac",
-      "cover": "/assets/music/artifacts-of-resilience/09_Loyal_to_a_Fault.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/artifacts-of-resilience/09_Loyal_To_A_Fault.flac",
+      "cover": "/assets/music/artifacts-of-resilience/09_Loyal_To_A_Fault.png",
+      "lyrics": "/assets/music/artifacts-of-resilience/09_Loyal_To_A_Fault.lrc",
+      "duration_seconds": 248.08,
+      "duration": "4:08",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Built For More Stuck On Empty",
         "path": "/music/artifacts-of-resilience/built-for-more-stuck-on-empty/"
@@ -2042,8 +2629,8 @@
         "persistence",
         "recovery"
       ],
-      "status": "catalogued",
-      "year": 2025,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -2069,11 +2656,12 @@
       "slug": "nineteen-and-nowhere",
       "title": "Nineteen And Nowhere",
       "path": "/music/artifacts-of-resilience/nineteen-and-nowhere/",
-      "audio": "/assets/music/artifacts-of-resilience/03_Nineteen_and_Nowhere.flac",
-      "cover": "/assets/music/artifacts-of-resilience/03_Nineteen_and_Nowhere.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/artifacts-of-resilience/03_Nineteen_And_Nowhere.flac",
+      "cover": "/assets/music/artifacts-of-resilience/03_Nineteen_And_Nowhere.png",
+      "lyrics": "/assets/music/artifacts-of-resilience/03_Nineteen_And_Nowhere.lrc",
+      "duration_seconds": 269.92,
+      "duration": "4:30",
+      "media_deployed_externally": false,
       "previous": {
         "title": "No Echo",
         "path": "/music/artifacts-of-resilience/no-echo/"
@@ -2091,8 +2679,8 @@
         "persistence",
         "recovery"
       ],
-      "status": "catalogued",
-      "year": 2025,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -2118,11 +2706,12 @@
       "slug": "no-echo",
       "title": "No Echo",
       "path": "/music/artifacts-of-resilience/no-echo/",
-      "audio": "/assets/music/artifacts-of-resilience/02_No_echo.flac",
-      "cover": "/assets/music/artifacts-of-resilience/02_No_echo.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/artifacts-of-resilience/02_No_Echo.flac",
+      "cover": "/assets/music/artifacts-of-resilience/02_No_Echo.png",
+      "lyrics": "/assets/music/artifacts-of-resilience/02_No_Echo.lrc",
+      "duration_seconds": 226.16,
+      "duration": "3:46",
+      "media_deployed_externally": false,
       "previous": {
         "title": "I Still Look",
         "path": "/music/artifacts-of-resilience/i-still-look/"
@@ -2140,8 +2729,8 @@
         "persistence",
         "recovery"
       ],
-      "status": "catalogued",
-      "year": 2025,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -2169,9 +2758,10 @@
       "path": "/music/grounded-fire/no-more-careful/",
       "audio": "/assets/music/grounded-fire/06_No_More_Careful.flac",
       "cover": "/assets/music/grounded-fire/06_No_More_Careful.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "lyrics": "/assets/music/grounded-fire/06_No_More_Careful.lrc",
+      "duration_seconds": 255.92,
+      "duration": "4:16",
+      "media_deployed_externally": false,
       "previous": {
         "title": "She Glitches Just Right",
         "path": "/music/grounded-fire/she-glitches-just-right/"
@@ -2189,8 +2779,8 @@
         "intensity",
         "self-respect"
       ],
-      "status": "catalogued",
-      "year": null,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -2216,11 +2806,12 @@
       "slug": "no-room",
       "title": "No Room",
       "path": "/music/artifacts-of-resilience/no-room/",
-      "audio": "/assets/music/artifacts-of-resilience/05_No_room.flac",
-      "cover": "/assets/music/artifacts-of-resilience/05_No_room.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/artifacts-of-resilience/05_No_Room.flac",
+      "cover": "/assets/music/artifacts-of-resilience/05_No_Room.png",
+      "lyrics": "/assets/music/artifacts-of-resilience/05_No_Room.lrc",
+      "duration_seconds": 234.48,
+      "duration": "3:54",
+      "media_deployed_externally": false,
       "previous": {
         "title": "What Family Means",
         "path": "/music/artifacts-of-resilience/what-family-means/"
@@ -2238,8 +2829,8 @@
         "persistence",
         "recovery"
       ],
-      "status": "catalogued",
-      "year": 2025,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -2267,9 +2858,10 @@
       "path": "/music/grounded-fire/no-script/",
       "audio": "/assets/music/grounded-fire/12_No_Script.flac",
       "cover": "/assets/music/grounded-fire/12_No_Script.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "lyrics": "/assets/music/grounded-fire/12_No_Script.lrc",
+      "duration_seconds": 268.44,
+      "duration": "4:28",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Grounded Fire",
         "path": "/music/grounded-fire/grounded-fire/"
@@ -2287,8 +2879,8 @@
         "intensity",
         "self-respect"
       ],
-      "status": "catalogued",
-      "year": null,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -2314,11 +2906,12 @@
       "slug": "nothing-personal-just-the-apocalypse",
       "title": "Nothing Personal Just The Apocalypse",
       "path": "/music/core-override/nothing-personal-just-the-apocalypse/",
-      "audio": "/assets/music/core-override/10_Nothing_personal_just_the_Apocalypse.flac",
-      "cover": "/assets/music/core-override/10_Nothing_personal_just_the_Apocalypse.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/core-override/10_Nothing_Personal_Just_The_Apocalypse.flac",
+      "cover": "/assets/music/core-override/10_Nothing_Personal_Just_The_Apocalypse.png",
+      "lyrics": "/assets/music/core-override/10_Nothing_Personal_Just_The_Apocalypse.lrc",
+      "duration_seconds": 207.45,
+      "duration": "3:27",
+      "media_deployed_externally": false,
       "previous": {
         "title": "The Only Worker In The Mainframe",
         "path": "/music/core-override/the-only-worker-in-the-mainframe/"
@@ -2367,9 +2960,10 @@
       "path": "/music/artifacts-of-resilience/override/",
       "audio": "/assets/music/artifacts-of-resilience/13_Override.flac",
       "cover": "/assets/music/artifacts-of-resilience/13_Override.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "lyrics": "/assets/music/artifacts-of-resilience/13_Override.lrc",
+      "duration_seconds": 238.08,
+      "duration": "3:58",
+      "media_deployed_externally": false,
       "previous": {
         "title": "It Was Me",
         "path": "/music/artifacts-of-resilience/it-was-me/"
@@ -2384,8 +2978,8 @@
         "persistence",
         "recovery"
       ],
-      "status": "catalogued",
-      "year": 2025,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -2413,9 +3007,10 @@
       "path": "/music/grounded-fire/pulse-detect/",
       "audio": "/assets/music/grounded-fire/04_Pulse_Detect.flac",
       "cover": "/assets/music/grounded-fire/04_Pulse_Detect.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "lyrics": "/assets/music/grounded-fire/04_Pulse_Detect.lrc",
+      "duration_seconds": 288.12,
+      "duration": "4:48",
+      "media_deployed_externally": false,
       "previous": {
         "title": "The Distance Between Sparks",
         "path": "/music/grounded-fire/the-distance-between-sparks/"
@@ -2433,8 +3028,8 @@
         "intensity",
         "self-respect"
       ],
-      "status": "catalogued",
-      "year": null,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -2460,11 +3055,12 @@
       "slug": "running-on-loops",
       "title": "Running On Loops",
       "path": "/music/artifacts-of-resilience/running-on-loops/",
-      "audio": "/assets/music/artifacts-of-resilience/10_Running_on_loops.flac",
-      "cover": "/assets/music/artifacts-of-resilience/10_Running_on_loops.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/artifacts-of-resilience/10_Running_On_Loops.flac",
+      "cover": "/assets/music/artifacts-of-resilience/10_Running_On_Loops.png",
+      "lyrics": "/assets/music/artifacts-of-resilience/10_Running_On_Loops.lrc",
+      "duration_seconds": 248.48,
+      "duration": "4:08",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Loyal To A Fault",
         "path": "/music/artifacts-of-resilience/loyal-to-a-fault/"
@@ -2482,8 +3078,8 @@
         "persistence",
         "recovery"
       ],
-      "status": "catalogued",
-      "year": 2025,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -2509,11 +3105,12 @@
       "slug": "say-it-or-leave-it",
       "title": "Say It Or Leave It",
       "path": "/music/core-override/say-it-or-leave-it/",
-      "audio": "/assets/music/core-override/04_Say_it_or_leave_it.flac",
-      "cover": "/assets/music/core-override/04_Say_it_or_leave_it.png",
+      "audio": "/assets/music/core-override/04_Say_It_Or_Leave_It.flac",
+      "cover": "/assets/music/core-override/04_Say_It_Or_Leave_It.png",
       "lyrics": "/assets/music/core-override/04_Say_It_Or_Leave_It.lrc",
-      "duration_seconds": null,
-      "duration": null,
+      "duration_seconds": 239.48,
+      "duration": "3:59",
+      "media_deployed_externally": false,
       "previous": {
         "title": "All The Right Lies",
         "path": "/music/core-override/all-the-right-lies/"
@@ -2562,9 +3159,10 @@
       "path": "/music/grounded-fire/she-glitches-just-right/",
       "audio": "/assets/music/grounded-fire/05_She_Glitches_Just_Right.flac",
       "cover": "/assets/music/grounded-fire/05_She_Glitches_Just_Right.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "lyrics": "/assets/music/grounded-fire/05_She_Glitches_Just_Right.lrc",
+      "duration_seconds": 256.0,
+      "duration": "4:16",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Pulse Detect",
         "path": "/music/grounded-fire/pulse-detect/"
@@ -2582,8 +3180,8 @@
         "intensity",
         "self-respect"
       ],
-      "status": "catalogued",
-      "year": null,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -2611,9 +3209,10 @@
       "path": "/music/grounded-fire/simulated-warmth/",
       "audio": "/assets/music/grounded-fire/02_Simulated_Warmth.flac",
       "cover": "/assets/music/grounded-fire/02_Simulated_Warmth.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "lyrics": "/assets/music/grounded-fire/02_Simulated_Warmth.lrc",
+      "duration_seconds": 251.16,
+      "duration": "4:11",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Idle State",
         "path": "/music/grounded-fire/idle-state/"
@@ -2631,8 +3230,8 @@
         "intensity",
         "self-respect"
       ],
-      "status": "catalogued",
-      "year": null,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -2658,11 +3257,12 @@
       "slug": "static-noise-and-cold-coffee",
       "title": "Static Noise And Cold Coffee",
       "path": "/music/core-override/static-noise-and-cold-coffee/",
-      "audio": "/assets/music/core-override/11_Static_noise_and_cold_coffee.flac",
-      "cover": "/assets/music/core-override/11_Static_noise_and_cold_coffee.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/core-override/11_Static_Noise_And_Cold_Coffee.flac",
+      "cover": "/assets/music/core-override/11_Static_Noise_And_Cold_Coffee.png",
+      "lyrics": "/assets/music/core-override/11_Static_Noise_And_Cold_Coffee.lrc",
+      "duration_seconds": 173.403,
+      "duration": "2:53",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Nothing Personal Just The Apocalypse",
         "path": "/music/core-override/nothing-personal-just-the-apocalypse/"
@@ -2712,8 +3312,9 @@
       "audio": "/assets/music/core-override/02_Swipe_Ghost_Repeat.flac",
       "cover": "/assets/music/core-override/02_Swipe_Ghost_Repeat.png",
       "lyrics": "/assets/music/core-override/02_Swipe_Ghost_Repeat.lrc",
-      "duration_seconds": null,
-      "duration": null,
+      "duration_seconds": 210.0,
+      "duration": "3:30",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Used To Be Easy",
         "path": "/music/core-override/used-to-be-easy/"
@@ -2760,11 +3361,12 @@
       "slug": "system-upgrade",
       "title": "System Upgrade",
       "path": "/music/core-override/system-upgrade/",
-      "audio": "/assets/music/core-override/08_System_upgrade.flac",
-      "cover": "/assets/music/core-override/08_System_upgrade.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/core-override/08_System_Upgrade.flac",
+      "cover": "/assets/music/core-override/08_System_Upgrade.png",
+      "lyrics": "/assets/music/core-override/08_System_Upgrade.lrc",
+      "duration_seconds": 156.12,
+      "duration": "2:36",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Walls We Built",
         "path": "/music/core-override/walls-we-built/"
@@ -2811,11 +3413,12 @@
       "slug": "the-cost-of-no-mistakes",
       "title": "The Cost Of No Mistakes",
       "path": "/music/grounded-fire/the-cost-of-no-mistakes/",
-      "audio": "/assets/music/grounded-fire/09_The_Cost_of_No_Mistakes.flac",
-      "cover": "/assets/music/grounded-fire/09_The_Cost_of_No_Mistakes.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/grounded-fire/09_The_Cost_Of_No_Mistakes.flac",
+      "cover": "/assets/music/grounded-fire/09_The_Cost_Of_No_Mistakes.png",
+      "lyrics": "/assets/music/grounded-fire/09_The_Cost_Of_No_Mistakes.lrc",
+      "duration_seconds": 316.4,
+      "duration": "5:16",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Too Loud To Fade",
         "path": "/music/grounded-fire/too-loud-to-fade/"
@@ -2833,8 +3436,8 @@
         "intensity",
         "self-respect"
       ],
-      "status": "catalogued",
-      "year": null,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -2862,9 +3465,10 @@
       "path": "/music/grounded-fire/the-distance-between-sparks/",
       "audio": "/assets/music/grounded-fire/03_The_Distance_Between_Sparks.flac",
       "cover": "/assets/music/grounded-fire/03_The_Distance_Between_Sparks.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "lyrics": "/assets/music/grounded-fire/03_The_Distance_Between_Sparks.lrc",
+      "duration_seconds": 287.64,
+      "duration": "4:48",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Simulated Warmth",
         "path": "/music/grounded-fire/simulated-warmth/"
@@ -2882,8 +3486,8 @@
         "intensity",
         "self-respect"
       ],
-      "status": "catalogued",
-      "year": null,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -2909,11 +3513,12 @@
       "slug": "the-only-worker-in-the-mainframe",
       "title": "The Only Worker In The Mainframe",
       "path": "/music/core-override/the-only-worker-in-the-mainframe/",
-      "audio": "/assets/music/core-override/09_The_only_worker_in_the_mainframe.flac",
-      "cover": "/assets/music/core-override/09_The_only_worker_in_the_mainframe.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/core-override/09_The_Only_Worker_In_The_Mainframe.flac",
+      "cover": "/assets/music/core-override/09_The_Only_Worker_In_The_Mainframe.png",
+      "lyrics": "/assets/music/core-override/09_The_Only_Worker_In_The_Mainframe.lrc",
+      "duration_seconds": 200.52,
+      "duration": "3:21",
+      "media_deployed_externally": false,
       "previous": {
         "title": "System Upgrade",
         "path": "/music/core-override/system-upgrade/"
@@ -2960,11 +3565,12 @@
       "slug": "too-loud-to-fade",
       "title": "Too Loud To Fade",
       "path": "/music/grounded-fire/too-loud-to-fade/",
-      "audio": "/assets/music/grounded-fire/08_Too_Loud_to_Fade.flac",
-      "cover": "/assets/music/grounded-fire/08_Too_Loud_to_Fade.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/grounded-fire/08_Too_Loud_To_Fade.flac",
+      "cover": "/assets/music/grounded-fire/08_Too_Loud_To_Fade.png",
+      "lyrics": "/assets/music/grounded-fire/08_Too_Loud_To_Fade.lrc",
+      "duration_seconds": 296.48,
+      "duration": "4:56",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Chemical Voltage",
         "path": "/music/grounded-fire/chemical-voltage/"
@@ -2982,8 +3588,8 @@
         "intensity",
         "self-respect"
       ],
-      "status": "catalogued",
-      "year": null,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -3009,11 +3615,12 @@
       "slug": "trapped-inside",
       "title": "Trapped Inside",
       "path": "/music/artifacts-of-resilience/trapped-inside/",
-      "audio": "/assets/music/artifacts-of-resilience/11_Trapped_inside.flac",
-      "cover": "/assets/music/artifacts-of-resilience/11_Trapped_inside.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/artifacts-of-resilience/11_Trapped_Inside.flac",
+      "cover": "/assets/music/artifacts-of-resilience/11_Trapped_Inside.png",
+      "lyrics": "/assets/music/artifacts-of-resilience/11_Trapped_Inside.lrc",
+      "duration_seconds": 319.56,
+      "duration": "5:20",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Running On Loops",
         "path": "/music/artifacts-of-resilience/running-on-loops/"
@@ -3031,8 +3638,8 @@
         "persistence",
         "recovery"
       ],
-      "status": "catalogued",
-      "year": 2025,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -3060,9 +3667,10 @@
       "path": "/music/grounded-fire/unapologetic-depth/",
       "audio": "/assets/music/grounded-fire/10_Unapologetic_Depth.flac",
       "cover": "/assets/music/grounded-fire/10_Unapologetic_Depth.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "lyrics": "/assets/music/grounded-fire/10_Unapologetic_Depth.lrc",
+      "duration_seconds": 229.84,
+      "duration": "3:50",
+      "media_deployed_externally": false,
       "previous": {
         "title": "The Cost Of No Mistakes",
         "path": "/music/grounded-fire/the-cost-of-no-mistakes/"
@@ -3080,8 +3688,8 @@
         "intensity",
         "self-respect"
       ],
-      "status": "catalogued",
-      "year": null,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -3110,8 +3718,9 @@
       "audio": "/assets/music/core-override/01_Used_to_be_easy.flac",
       "cover": "/assets/music/core-override/01_Used_to_be_easy.png",
       "lyrics": "/assets/music/core-override/01_Used_to_be_easy.lrc",
-      "duration_seconds": null,
-      "duration": null,
+      "duration_seconds": 249.72,
+      "duration": "4:10",
+      "media_deployed_externally": false,
       "previous": null,
       "next": {
         "title": "Swipe Ghost Repeat",
@@ -3149,6 +3758,20 @@
       "incoming_relationships": [
         {
           "type": "referenced_by",
+          "target": "video:used-to-be-easy",
+          "title": "Used To Be Easy — Video",
+          "path": "/music/core-override/",
+          "entity_type": "video"
+        },
+        {
+          "type": "referenced_by",
+          "target": "music-commentary:used-to-be-easy-memory-not-ghosts",
+          "title": "Used To Be Easy — Memory, Not Ghosts",
+          "path": "/library/music-commentary/used-to-be-easy-memory-not-ghosts/",
+          "entity_type": "music-commentary"
+        },
+        {
+          "type": "referenced_by",
           "target": "album:core-override",
           "title": "Core Override",
           "path": "/music/core-override/",
@@ -3164,8 +3787,9 @@
       "audio": "/assets/music/core-override/05_Velvet_Lies.flac",
       "cover": "/assets/music/core-override/05_Velvet_Lies.png",
       "lyrics": "/assets/music/core-override/05_Velvet_Lies.lrc",
-      "duration_seconds": null,
-      "duration": null,
+      "duration_seconds": 209.8,
+      "duration": "3:30",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Say It Or Leave It",
         "path": "/music/core-override/say-it-or-leave-it/"
@@ -3212,11 +3836,12 @@
       "slug": "walls-we-built",
       "title": "Walls We Built",
       "path": "/music/core-override/walls-we-built/",
-      "audio": "/assets/music/core-override/07_Walls_we_built.flac",
-      "cover": "/assets/music/core-override/07_Walls_we_built.png",
+      "audio": "/assets/music/core-override/07_Walls_We_Built.flac",
+      "cover": "/assets/music/core-override/07_Walls_We_Built.png",
       "lyrics": "/assets/music/core-override/07_Walls_We_Built.lrc",
-      "duration_seconds": null,
-      "duration": null,
+      "duration_seconds": 276.62,
+      "duration": "4:37",
+      "media_deployed_externally": false,
       "previous": {
         "title": "I Am The Voice In Your GPS",
         "path": "/music/core-override/i-am-the-voice-in-your-gps/"
@@ -3263,11 +3888,12 @@
       "slug": "what-family-means",
       "title": "What Family Means",
       "path": "/music/artifacts-of-resilience/what-family-means/",
-      "audio": "/assets/music/artifacts-of-resilience/04_What_family_means.flac",
-      "cover": "/assets/music/artifacts-of-resilience/04_What_family_means.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/artifacts-of-resilience/04_What_Family_Means.flac",
+      "cover": "/assets/music/artifacts-of-resilience/04_What_Family_Means.png",
+      "lyrics": "/assets/music/artifacts-of-resilience/04_What_Family_Means.lrc",
+      "duration_seconds": 279.6,
+      "duration": "4:40",
+      "media_deployed_externally": false,
       "previous": {
         "title": "Nineteen And Nowhere",
         "path": "/music/artifacts-of-resilience/nineteen-and-nowhere/"
@@ -3285,8 +3911,8 @@
         "persistence",
         "recovery"
       ],
-      "status": "catalogued",
-      "year": 2025,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -3312,11 +3938,12 @@
       "slug": "where-it-lands",
       "title": "Where It Lands",
       "path": "/music/artifacts-of-resilience/where-it-lands/",
-      "audio": "/assets/music/artifacts-of-resilience/06_Where_it_lands.flac",
-      "cover": "/assets/music/artifacts-of-resilience/06_Where_it_lands.png",
-      "lyrics": null,
-      "duration_seconds": null,
-      "duration": null,
+      "audio": "/assets/music/artifacts-of-resilience/06_Where_It_Lands.flac",
+      "cover": "/assets/music/artifacts-of-resilience/06_Where_It_Lands.png",
+      "lyrics": "/assets/music/artifacts-of-resilience/06_Where_It_Lands.lrc",
+      "duration_seconds": 285.68,
+      "duration": "4:46",
+      "media_deployed_externally": false,
       "previous": {
         "title": "No Room",
         "path": "/music/artifacts-of-resilience/no-room/"
@@ -3334,8 +3961,8 @@
         "persistence",
         "recovery"
       ],
-      "status": "catalogued",
-      "year": 2025,
+      "status": "released",
+      "year": 2026,
       "relationships": [
         {
           "type": "part_of",
@@ -3379,9 +4006,30 @@
           "title": "Core Override",
           "path": "/music/core-override/",
           "entity_type": "album"
+        },
+        {
+          "type": "visualizes",
+          "target": "track:core-override:used-to-be-easy",
+          "title": "Used To Be Easy",
+          "path": "/music/core-override/used-to-be-easy/",
+          "entity_type": "track"
         }
       ],
       "incoming_relationships": [
+        {
+          "type": "referenced_by",
+          "target": "music-commentary:core-override-digital-life",
+          "title": "Core Override — Identity in Digital Life",
+          "path": "/library/music-commentary/core-override-digital-life/",
+          "entity_type": "music-commentary"
+        },
+        {
+          "type": "referenced_by",
+          "target": "music-commentary:used-to-be-easy-memory-not-ghosts",
+          "title": "Used To Be Easy — Memory, Not Ghosts",
+          "path": "/library/music-commentary/used-to-be-easy-memory-not-ghosts/",
+          "entity_type": "music-commentary"
+        },
         {
           "type": "referenced_by",
           "target": "album:core-override",
@@ -3473,12 +4121,44 @@
       "entity_type": "album"
     },
     {
+      "source": "experiment:more-powerful-passenger",
+      "type": "explores_through",
+      "target": "experiment:narrative-simulation",
+      "title": "Narrative Simulation",
+      "path": "/experiments/#narrative-simulation",
+      "entity_type": "Story systems"
+    },
+    {
+      "source": "experiment:narrative-simulation",
+      "type": "informs",
+      "target": "experiment:manhwa-concepts",
+      "title": "Manhwa Concepts",
+      "path": "/experiments/#manhwa-concepts",
+      "entity_type": "Long-term creative exploration"
+    },
+    {
+      "source": "experiment:manhwa-concepts",
+      "type": "uses",
+      "target": "experiment:narrative-simulation",
+      "title": "Narrative Simulation",
+      "path": "/experiments/#narrative-simulation",
+      "entity_type": "Story systems"
+    },
+    {
       "source": "video:used-to-be-easy",
       "type": "part_of",
       "target": "album:core-override",
       "title": "Core Override",
       "path": "/music/core-override/",
       "entity_type": "album"
+    },
+    {
+      "source": "video:used-to-be-easy",
+      "type": "visualizes",
+      "target": "track:core-override:used-to-be-easy",
+      "title": "Used To Be Easy",
+      "path": "/music/core-override/used-to-be-easy/",
+      "entity_type": "track"
     },
     {
       "source": "milestone:jarvis-alpha",
@@ -3513,6 +4193,118 @@
       "entity_type": "project"
     },
     {
+      "source": "article:systems-stories-and-the-same-curiosity",
+      "type": "related_to",
+      "target": "project:jarvis",
+      "title": "JARVIS",
+      "path": "/projects/jarvis.html",
+      "entity_type": "project"
+    },
+    {
+      "source": "article:systems-stories-and-the-same-curiosity",
+      "type": "related_to",
+      "target": "album:grounded-fire",
+      "title": "Grounded Fire",
+      "path": "/music/grounded-fire/",
+      "entity_type": "album"
+    },
+    {
+      "source": "article:systems-stories-and-the-same-curiosity",
+      "type": "related_to",
+      "target": "experiment:more-powerful-passenger",
+      "title": "More Powerful Passenger",
+      "path": "/experiments/#more-powerful-passenger",
+      "entity_type": "Civilization-scale god simulation"
+    },
+    {
+      "source": "article:systems-stories-and-the-same-curiosity",
+      "type": "related_to",
+      "target": "experiment:narrative-simulation",
+      "title": "Narrative Simulation",
+      "path": "/experiments/#narrative-simulation",
+      "entity_type": "Story systems"
+    },
+    {
+      "source": "music-commentary:artifacts-of-resilience-endurance",
+      "type": "related_to",
+      "target": "album:artifacts-of-resilience",
+      "title": "Artifacts of Resilience",
+      "path": "/music/artifacts-of-resilience/",
+      "entity_type": "album"
+    },
+    {
+      "source": "music-commentary:artifacts-of-resilience-endurance",
+      "type": "related_to",
+      "target": "note:maintainability-over-hype",
+      "title": "Maintainability Over Hype",
+      "path": "/library/notes/maintainability-over-hype/",
+      "entity_type": "note"
+    },
+    {
+      "source": "music-commentary:core-override-digital-life",
+      "type": "related_to",
+      "target": "album:core-override",
+      "title": "Core Override",
+      "path": "/music/core-override/",
+      "entity_type": "album"
+    },
+    {
+      "source": "music-commentary:core-override-digital-life",
+      "type": "related_to",
+      "target": "video:used-to-be-easy",
+      "title": "Used To Be Easy — Video",
+      "path": "/music/core-override/",
+      "entity_type": "video"
+    },
+    {
+      "source": "music-commentary:core-override-digital-life",
+      "type": "related_to",
+      "target": "project:jarvis",
+      "title": "JARVIS",
+      "path": "/projects/jarvis.html",
+      "entity_type": "project"
+    },
+    {
+      "source": "music-commentary:grounded-fire-three-acts",
+      "type": "related_to",
+      "target": "album:grounded-fire",
+      "title": "Grounded Fire",
+      "path": "/music/grounded-fire/",
+      "entity_type": "album"
+    },
+    {
+      "source": "music-commentary:grounded-fire-three-acts",
+      "type": "related_to",
+      "target": "album:core-override",
+      "title": "Core Override",
+      "path": "/music/core-override/",
+      "entity_type": "album"
+    },
+    {
+      "source": "music-commentary:used-to-be-easy-memory-not-ghosts",
+      "type": "related_to",
+      "target": "track:core-override:used-to-be-easy",
+      "title": "Used To Be Easy",
+      "path": "/music/core-override/used-to-be-easy/",
+      "entity_type": "track"
+    },
+    {
+      "source": "music-commentary:used-to-be-easy-memory-not-ghosts",
+      "type": "related_to",
+      "target": "video:used-to-be-easy",
+      "title": "Used To Be Easy — Video",
+      "path": "/music/core-override/",
+      "entity_type": "video"
+    },
+    {
+      "source": "music-commentary:used-to-be-easy-memory-not-ghosts",
+      "type": "related_to",
+      "target": "album:core-override",
+      "title": "Core Override",
+      "path": "/music/core-override/",
+      "entity_type": "album"
+    },
+    {
       "source": "note:maintainability-over-hype",
       "type": "related_to",
       "target": "project:dns-database",
@@ -3535,6 +4327,118 @@
       "title": "Artifacts of Resilience",
       "path": "/music/artifacts-of-resilience/",
       "entity_type": "album"
+    },
+    {
+      "source": "note:quality-is-designed",
+      "type": "related_to",
+      "target": "project:test-generation-platform",
+      "title": "Test Generation Platform",
+      "path": "/projects/test-generation-platform.html",
+      "entity_type": "project"
+    },
+    {
+      "source": "note:quality-is-designed",
+      "type": "related_to",
+      "target": "project:dns-database",
+      "title": "DNS Database",
+      "path": "/projects/dns-database.html",
+      "entity_type": "project"
+    },
+    {
+      "source": "project-journal:autonomous-until-the-gate",
+      "type": "related_to",
+      "target": "project:jarvis",
+      "title": "JARVIS",
+      "path": "/projects/jarvis.html",
+      "entity_type": "project"
+    },
+    {
+      "source": "project-journal:autonomous-until-the-gate",
+      "type": "related_to",
+      "target": "project:test-generation-platform",
+      "title": "Test Generation Platform",
+      "path": "/projects/test-generation-platform.html",
+      "entity_type": "project"
+    },
+    {
+      "source": "project-journal:autonomous-until-the-gate",
+      "type": "related_to",
+      "target": "article:architecture-is-communication",
+      "title": "Architecture Is Communication",
+      "path": "/library/articles/architecture-is-communication/",
+      "entity_type": "article"
+    },
+    {
+      "source": "project-journal:dns-database-lifecycle-design",
+      "type": "related_to",
+      "target": "project:dns-database",
+      "title": "DNS Database",
+      "path": "/projects/dns-database.html",
+      "entity_type": "project"
+    },
+    {
+      "source": "project-journal:dns-database-lifecycle-design",
+      "type": "related_to",
+      "target": "article:architecture-is-communication",
+      "title": "Architecture Is Communication",
+      "path": "/library/articles/architecture-is-communication/",
+      "entity_type": "article"
+    },
+    {
+      "source": "project-journal:dns-database-lifecycle-design",
+      "type": "related_to",
+      "target": "note:maintainability-over-hype",
+      "title": "Maintainability Over Hype",
+      "path": "/library/notes/maintainability-over-hype/",
+      "entity_type": "note"
+    },
+    {
+      "source": "project-journal:external-repositories-in-a-testing-ecosystem",
+      "type": "related_to",
+      "target": "project:external-playwright-adapter",
+      "title": "External Playwright Adapter",
+      "path": "/projects/external-playwright-adapter.html",
+      "entity_type": "project"
+    },
+    {
+      "source": "project-journal:external-repositories-in-a-testing-ecosystem",
+      "type": "related_to",
+      "target": "project:test-generation-platform",
+      "title": "Test Generation Platform",
+      "path": "/projects/test-generation-platform.html",
+      "entity_type": "project"
+    },
+    {
+      "source": "project-journal:external-repositories-in-a-testing-ecosystem",
+      "type": "related_to",
+      "target": "note:quality-is-designed",
+      "title": "Quality Is Designed, Not Inspected",
+      "path": "/library/notes/quality-is-designed/",
+      "entity_type": "note"
+    },
+    {
+      "source": "project-journal:test-cases-to-playwright",
+      "type": "related_to",
+      "target": "project:test-generation-platform",
+      "title": "Test Generation Platform",
+      "path": "/projects/test-generation-platform.html",
+      "entity_type": "project"
+    },
+    {
+      "source": "project-journal:test-cases-to-playwright",
+      "type": "related_to",
+      "target": "project:external-playwright-adapter",
+      "title": "External Playwright Adapter",
+      "path": "/projects/external-playwright-adapter.html",
+      "entity_type": "project"
+    },
+    {
+      "source": "project-journal:test-cases-to-playwright",
+      "type": "related_to",
+      "target": "note:quality-is-designed",
+      "title": "Quality Is Designed, Not Inspected",
+      "path": "/library/notes/quality-is-designed/",
+      "entity_type": "note"
     },
     {
       "source": "album:artifacts-of-resilience",

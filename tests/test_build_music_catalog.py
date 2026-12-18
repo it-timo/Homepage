@@ -1,8 +1,11 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from tools.build_music_catalog import flac_duration, format_duration, load_track_manifest
+from tools import build_music_catalog
+from tools.build_music_catalog import flac_duration, format_duration, load_existing_durations, load_track_manifest, scan_album
 
 
 def flac_bytes(sample_rate: int = 48_000, seconds: int = 3) -> bytes:
@@ -38,6 +41,44 @@ class FlacDurationTests(unittest.TestCase):
             track = load_track_manifest(root)[0]
             self.assertEqual(track.files["flac"].name, "01_A_Track.flac")
             self.assertFalse(track.files["flac"].exists())
+
+    def test_preserves_existing_durations_without_local_flac(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            album_dir = root / "assets" / "music" / "demo-album"
+            album_dir.mkdir(parents=True)
+            (root / "index.html").write_text("<html></html>", encoding="utf-8")
+            (album_dir / "album.json").write_text(json.dumps({
+                "title": "Demo Album",
+                "year": 2026,
+                "status": "released",
+                "cover": "album_cover.png",
+                "description": "Demo",
+                "themes": [],
+                "spotify": "",
+                "youtube": "",
+                "soundcloud": "",
+            }), encoding="utf-8")
+            (album_dir / "tracks.json").write_text(
+                json.dumps([{"track": 1, "title": "A Track", "file": "01_A_Track"}]),
+                encoding="utf-8",
+            )
+            catalog_path = root / "music_catalog.json"
+            catalog_path.write_text(json.dumps({
+                "albums": [{
+                    "tracks": [{"path": "/music/demo-album/a-track/", "duration_seconds": 123.45}],
+                }],
+            }), encoding="utf-8")
+
+            existing = load_existing_durations(catalog_path)
+            with mock.patch.object(build_music_catalog, "ROOT", root), mock.patch.object(build_music_catalog, "SHELL", root / "index.html"):
+                album = scan_album(album_dir, existing)
+
+            self.assertEqual(album["tracks"][0]["duration_seconds"], 123.45)
+            self.assertEqual(album["tracks"][0]["duration"], "2:03")
+            self.assertTrue(album["tracks"][0]["media_deployed_externally"])
+            self.assertEqual(album["total_runtime_seconds"], 123.45)
+            self.assertEqual(album["total_runtime"], "2:03")
 
 
 if __name__ == "__main__":

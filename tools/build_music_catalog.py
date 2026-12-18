@@ -138,7 +138,25 @@ def load_track_manifest(directory: Path) -> list[TrackFiles] | None:
     return tracks
 
 
-def scan_album(directory: Path) -> dict:
+def load_existing_durations(output_path: Path = OUTPUT) -> dict[str, float]:
+    """Read previously recorded track durations to keep builds stable without local FLACs."""
+    if not output_path.exists():
+        return {}
+    try:
+        catalog = json.loads(output_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    durations: dict[str, float] = {}
+    for album in catalog.get("albums", []):
+        for track in album.get("tracks", []):
+            path = track.get("path")
+            seconds = track.get("duration_seconds")
+            if isinstance(path, str) and isinstance(seconds, (int, float)):
+                durations[path] = float(seconds)
+    return durations
+
+
+def scan_album(directory: Path, existing_durations: dict[str, float] | None = None) -> dict:
     metadata_path = directory / "album.json"
     if not metadata_path.exists():
         raise ValueError(f"{directory.relative_to(ROOT)} is missing album.json")
@@ -161,13 +179,17 @@ def scan_album(directory: Path) -> dict:
             raise ValueError(f"Track {group.number:02d} in {directory.name} differs from tracks.json")
         title = group.source_title if manifest_tracks is not None else display_title(group.source_title)
         track_slug = slugify(title)
+        track_path = f"/music/{album_slug}/{track_slug}/"
         audio_path = files["flac"]
-        duration_seconds = flac_duration(audio_path) if audio_path.exists() else None
+        if audio_path.exists():
+            duration_seconds = flac_duration(audio_path)
+        else:
+            duration_seconds = (existing_durations or {}).get(track_path)
         tracks.append({
             "track": group.number,
             "slug": track_slug,
             "title": title,
-            "path": f"/music/{album_slug}/{track_slug}/",
+            "path": track_path,
             "audio": public_path(audio_path),
             "cover": public_path(files["png"]),
             "lyrics": public_path(files["lrc"]),
@@ -201,10 +223,11 @@ def scan_album(directory: Path) -> dict:
 
 
 def build() -> dict:
+    existing_durations = load_existing_durations()
     clean_generated_routes()
     if not MUSIC_ROOT.exists():
         raise ValueError("assets/music does not exist")
-    albums = [scan_album(path) for path in sorted(MUSIC_ROOT.iterdir()) if path.is_dir()]
+    albums = [scan_album(path, existing_durations) for path in sorted(MUSIC_ROOT.iterdir()) if path.is_dir()]
     catalog = {"generated_from": "assets/music metadata", "albums": albums}
     OUTPUT.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return catalog

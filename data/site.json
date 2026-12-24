@@ -41,6 +41,11 @@
     {
       "label": "About",
       "path": "/about/"
+    },
+    {
+      "label": "Contact",
+      "path": "/contact/"
     }
-  ]
+  ],
+  "github": "https://github.com/it-timo"
 }

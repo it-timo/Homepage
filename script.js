@@ -26,7 +26,7 @@ function renderHeader(site) {
   const activePath = site.navigation.find(item => item.path !== '/' && path.startsWith(item.path))?.path || '/';
   document.querySelector('[data-header]').innerHTML = `
     <a class="brand" href="/" aria-label="Timo Schmidt home"><img src="/assets/orbit-logo.svg" alt=""><span><strong>${escapeHtml(site.name)}</strong><small>${escapeHtml(site.identity)}</small></span></a>
-    <nav class="nav" id="site-nav" aria-label="Primary navigation">${site.navigation.map(item => `<a class="${activePath === item.path ? 'active' : ''}" href="${item.path}"${activePath === item.path ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}</a>`).join('')}<a href="/contact/">Contact</a></nav>
+    <nav class="nav" id="site-nav" aria-label="Primary navigation">${site.navigation.map(item => `<a class="${activePath === item.path ? 'active' : ''}" href="${item.path}"${activePath === item.path ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}</a>`).join('')}</nav>
     <button class="menu-button" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>`;
   const button = document.querySelector('.menu-button');
   button.addEventListener('click', () => {
@@ -38,7 +38,7 @@ function renderHeader(site) {
 function renderFooter(site) {
   document.querySelector('[data-footer]').innerHTML = `
     <div><img src="/assets/orbit-logo.svg" alt=""><span>${escapeHtml(site.identity)}</span></div>
-    <p>A living archive of software, music, writing, and experiments.</p>
+    <p><a class="quiet-link" href="/contact/">Contact</a></p>
     <p>© ${new Date().getFullYear()} ${escapeHtml(site.name)}</p>`;
 }
 
@@ -216,10 +216,14 @@ function renderAbout(data) {
     <section class="section connective"><div class="wrap split"><div><p class="eyebrow">Across every medium</p><h2>Systems, stories, and experiments are different ways of approaching the same questions.</h2></div><div class="question-list">${data.profile.questions.map(question => `<p>${escapeHtml(question)}</p>`).join('')}</div></div></section>`;
 }
 
-function renderContact(data) {
-  const email = data.site.email;
-  return `${pageHero('Contact', 'A quiet channel.', 'Contact details belong here when there is a verified public channel to publish.', 'The previous implementation used placeholder social links and an unverified email address. They have been removed rather than presented as real.')}
-    <section class="section"><div class="wrap narrow contact-copy">${email ? `<a class="email-link" href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>` : '<p class="large-copy">No public contact address is listed yet.</p>'}<p>This page is intentionally complete without pretending that placeholder destinations are useful. A verified email or social profile can be added in <code>data/site.json</code> without changing the template.</p></div></section>`;
+function renderContact({ site }) {
+  const email = site.email.trim();
+  const intro = email ? 'Have a question about my software, music or writing? Send me an email.' : 'For questions about a public project, open an issue in its GitHub repository.';
+  return `${pageHero('Contact', 'Get in touch', intro)}
+    <section class="section"><div class="wrap narrow contact-copy">
+      ${email ? `<a class="email-link" href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>` : ''}
+      <p><a class="quiet-link" href="${escapeHtml(site.github)}">Timo Schmidt on GitHub ↗</a></p>
+    </div></section>`;
 }
 
 function renderNotFound() {
@@ -257,7 +261,7 @@ function updateDocumentMetadata(data) {
   const records = [...data.project_context, ...data.projects, ...albums, ...tracks, ...data.content_catalog.entries];
   const record = records.find(item => item.path === path);
   const navigationItem = data.site.navigation.find(item => item.path === path);
-  const title = record?.title || navigationItem?.label || (path === '/contact/' ? 'Contact' : data.site.name);
+  const title = record?.title || navigationItem?.label || data.site.name;
   const fullTitle = path === '/' ? `${data.site.name} — ${data.site.identity.replaceAll(' · ', ', ')}` : `${title} — ${data.site.name}`;
   const description = record?.summary || record?.description || document.querySelector('meta[name="description"]')?.content || data.site.thread;
   document.title = fullTitle;

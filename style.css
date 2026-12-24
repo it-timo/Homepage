@@ -241,7 +241,7 @@ h1, h2, h3 { font-weight: 400; }
 .timeline-entry h3 { margin: 5px 0; font-size: 19px; }
 .timeline-entry p { max-width: 720px; margin: 0; color: var(--muted); font-size: 13px; }
 .contact-copy p:last-child { color: var(--muted); }
-.email-link { font-size: clamp(30px, 5vw, 68px); letter-spacing: -.05em; border-bottom: 1px solid var(--accent); }
+.email-link { overflow-wrap: anywhere; font-size: clamp(30px, 5vw, 68px); letter-spacing: -.05em; border-bottom: 1px solid var(--accent); }
 
 .site-footer { width: min(calc(100% - 64px), var(--max)); min-height: 120px; margin: auto; display: grid; grid-template-columns: 1fr 1fr auto; gap: 30px; align-items: center; color: var(--faint); font: 9px var(--mono); text-transform: uppercase; }
 .site-footer div { display: flex; align-items: center; gap: 10px; }

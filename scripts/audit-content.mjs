@@ -34,6 +34,9 @@ milestones.forEach(record=>required(record,['id','type','title','status','year',
 library.collections.forEach(record=>required(record,['slug','title','description','status'],'library'));
 
 unique(context,'id','project_context'); unique(milestones,'id','milestones'); unique(repositories,'id','projects'); unique(music.albums,'id','music_catalog'); unique(content.entries,'id','content_catalog'); unique(graph.entities,'id','entities');
+assert(site.navigation.some(item=>item.path==='/contact/'),'navigation: missing Contact');
+assert(/^https:\/\/github\.com\/[a-z0-9-]+\/?$/i.test(site.github),'contact: invalid GitHub profile');
+assert(!site.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.email),'contact: invalid email');
 assert(site.navigation.some(item=>item.path==='/in-motion/'),'navigation: missing In Motion');
 const genericMotionTitles=new Set(motion.filter(item=>item.path==='/projects/').map(item=>item.title.toLocaleLowerCase()));
 context.forEach(record=>assert(!genericMotionTitles.has(record.title.toLocaleLowerCase()),`project_context/${record.slug}: duplicates a current-focus record without a dedicated detail page`));
@@ -49,7 +52,7 @@ graph.edges.forEach(edge=>{
 });
 unique(search.records,'path','search');
 search.records.forEach(record=>assert(entityIds.has(record.id),`search: unknown entity ${record.id}`));
-const linkedRoutes=[...site.navigation.map(item=>item.path),'/contact/',...context.map(item=>item.path).filter(Boolean),...music.albums.map(item=>item.path),...music.albums.flatMap(album=>album.tracks.map(track=>track.path)),...content.entries.map(item=>item.path),...experiments.map(item=>item.path).filter(Boolean)];
+const linkedRoutes=[...site.navigation.map(item=>item.path),...context.map(item=>item.path).filter(Boolean),...music.albums.map(item=>item.path),...music.albums.flatMap(album=>album.tracks.map(track=>track.path)),...content.entries.map(item=>item.path),...experiments.map(item=>item.path).filter(Boolean)];
 for(const path of new Set(linkedRoutes)){
   const fileUrl=new URL(`../${routeFile(path)}`,import.meta.url);
   assert(existsSync(fileUrl),`route: ${path} has no HTML entry point`);

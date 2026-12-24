@@ -38,6 +38,13 @@ def shell(path: str, title: str, description: str, page_kind: str = "website", o
     escaped_description = html.escape(clean_description(description), quote=True)
     escaped_canonical = html.escape(canonical, quote=True)
     escaped_kind = html.escape(page_kind, quote=True)
+    fallback = "This archive uses JavaScript to assemble validated content records."
+    if path == "/contact/":
+        site = load("site")
+        fallback = f'<a href="{html.escape(site["github"])}">Timo Schmidt on GitHub</a>'
+        email = html.escape(site["email"].strip())
+        if email:
+            fallback = f'<a href="mailto:{email}">{email}</a> · {fallback}'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -67,7 +74,7 @@ def shell(path: str, title: str, description: str, page_kind: str = "website", o
     <main id="content" tabindex="-1" data-page></main>
     <footer class="site-footer" data-footer></footer>
   </div>
-  <noscript><section class="noscript" aria-labelledby="noscript-title"><h1 id="noscript-title">{html.escape(title)}</h1><p>{escaped_description}</p><p>This archive uses JavaScript to assemble validated content records.</p></section></noscript>
+  <noscript><section class="noscript" aria-labelledby="noscript-title"><h1 id="noscript-title">{html.escape(title)}</h1><p>{escaped_description}</p><p>{fallback}</p></section></noscript>
 </body>
 </html>
 '''
@@ -95,7 +102,7 @@ def build_records() -> dict[str, dict]:
         "/timeline/": ("Timeline", "A chronology of releases, project milestones, writing, and other archive records where dates are known."),
         "/search/": ("Search", "Search software, music, writing, experiments, themes, and their connected records."),
         "/about/": ("About", site["statement"]),
-        "/contact/": ("Contact", "Verified public contact information for Timo Schmidt, when available."),
+        "/contact/": ("Contact", "Get in touch with Timo Schmidt and find his software projects on GitHub."),
     }
     for path, (title, description) in section_metadata.items():
         add(records, path, title, description, "section")

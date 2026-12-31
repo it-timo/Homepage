@@ -1,1 +1,108 @@
-[]
+[
+  {
+    "id": "repo:it-timo:Homepage",
+    "type": "repository",
+    "name": "Homepage",
+    "title": "Homepage",
+    "path": "https://github.com/it-timo/Homepage",
+    "description": "",
+    "summary": "dev-timo.com connected archive A zero-build living archive whose pages are generated from authoritative media, Markdown, GitHub, and manually curated metadata. One build command The build attempts to refresh GitHub and retains the last checked-in repository catalog if the API is unavailable. For a deterministic offline build: The pipeline runs, in dependency order: 1. GitHub discovery and project-profile enrichment…",
+    "language": "HTML",
+    "languages": [
+      "HTML",
+      "Python",
+      "JavaScript",
+      "CSS"
+    ],
+    "topics": [],
+    "themes": [],
+    "updated_at": "2026-06-09T18:55:52Z",
+    "created_at": "2026-06-09T18:46:01Z",
+    "pushed_at": "2026-12-18T21:47:38Z",
+    "url": "https://github.com/it-timo/Homepage",
+    "readme_excerpt": "dev-timo.com connected archive A zero-build living archive whose pages are generated from authoritative media, Markdown, GitHub, and manually curated metadata. One build command The build attempts to refresh GitHub and retains the last checked-in repository catalog if the API is unavailable. For a deterministic offline build: The pipeline runs, in dependency order: 1. GitHub discovery and project-profile enrichment…",
+    "metrics": {
+      "stars": 0,
+      "forks": 0,
+      "open_issues": 0,
+      "size_kb": 189
+    },
+    "featured": false,
+    "fork": false,
+    "archived": false,
+    "relationships": []
+  },
+  {
+    "id": "repo:it-timo:goboot",
+    "type": "repository",
+    "name": "goboot",
+    "title": "goboot",
+    "path": "https://github.com/it-timo/goboot",
+    "description": "Modern Go project generator for CLI, REST, and backend tools. Batteries included: clean structure, Docker, CI, and editor presets — ready in seconds.",
+    "summary": "Modern Go project generator for CLI, REST, and backend tools. Batteries included: clean structure, Docker, CI, and editor presets — ready in seconds.",
+    "language": "Go",
+    "languages": [
+      "Go",
+      "Go Template",
+      "Shell",
+      "Makefile",
+      "Dockerfile"
+    ],
+    "topics": [
+      "boilerplate",
+      "ci-template",
+      "clean-architecture",
+      "cli",
+      "codegen",
+      "go",
+      "go-cli",
+      "goboot",
+      "golang",
+      "golang-template",
+      "linting",
+      "makefile",
+      "modular",
+      "precommit",
+      "project-generator",
+      "scaffolding",
+      "scripts",
+      "taskfile"
+    ],
+    "themes": [
+      "boilerplate",
+      "ci-template",
+      "clean-architecture",
+      "cli",
+      "codegen",
+      "go",
+      "go-cli",
+      "goboot",
+      "golang",
+      "golang-template",
+      "linting",
+      "makefile",
+      "modular",
+      "precommit",
+      "project-generator",
+      "scaffolding",
+      "scripts",
+      "taskfile"
+    ],
+    "updated_at": "2026-05-25T20:38:45Z",
+    "created_at": "2025-05-21T19:58:58Z",
+    "pushed_at": "2026-12-07T16:31:56Z",
+    "url": "https://github.com/it-timo/goboot",
+    "readme_excerpt": "goboot A modular, versioned scaffold for reproducible Go project generation. 📦 What is goboot? goboot is a deterministic scaffolding tool for Go repositories. It focuses on explicit, layered project setup that stays maintainable as projects grow. It is not a framework or IDE. It targets teams that want reproducible output, clear service boundaries, and auditable generation behavior. 📁 Current State v0.9.1 refreshes…",
+    "metrics": {
+      "stars": 5,
+      "forks": 0,
+      "open_issues": 1,
+      "size_kb": 869
+    },
+    "featured": false,
+    "fork": false,
+    "archived": false,
+    "relationships": []
+  }
+  
+]

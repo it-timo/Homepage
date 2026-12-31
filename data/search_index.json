@@ -466,6 +466,45 @@
       "search_text": "from human test cases to playwright the test generation platform explores how human-readable kiwitcms cases can become executable playwright automation without losing their intent. test automation playwright kiwitcms python typescript test generation platform external playwright adapter quality is designed, not inspected"
     },
     {
+      "id": "repo:it-timo:goboot",
+      "type": "repository",
+      "title": "goboot",
+      "summary": "Modern Go project generator for CLI, REST, and backend tools. Batteries included: clean structure, Docker, CI, and editor presets — ready in seconds.",
+      "path": "https://github.com/it-timo/goboot",
+      "themes": [
+        "boilerplate",
+        "ci-template",
+        "clean-architecture",
+        "cli",
+        "codegen",
+        "go",
+        "go-cli",
+        "goboot",
+        "golang",
+        "golang-template",
+        "linting",
+        "makefile",
+        "modular",
+        "precommit",
+        "project-generator",
+        "scaffolding",
+        "scripts",
+        "taskfile"
+      ],
+      "related": [],
+      "search_text": "goboot modern go project generator for cli, rest, and backend tools. batteries included: clean structure, docker, ci, and editor presets — ready in seconds. boilerplate ci-template clean-architecture cli codegen go go-cli goboot golang golang-template linting makefile modular precommit project-generator scaffolding scripts taskfile"
+    },
+    {
+      "id": "repo:it-timo:Homepage",
+      "type": "repository",
+      "title": "Homepage",
+      "summary": "dev-timo.com connected archive A zero-build living archive whose pages are generated from authoritative media, Markdown, GitHub, and manually curated metadata. One build command The build attempts to refresh GitHub and retains the last checked-in repository catalog if the API is unavailable. For a deterministic offline build: The pipeline runs, in dependency order: 1. GitHub discovery and project-profile enrichment…",
+      "path": "https://github.com/it-timo/Homepage",
+      "themes": [],
+      "related": [],
+      "search_text": "homepage dev-timo.com connected archive a zero-build living archive whose pages are generated from authoritative media, markdown, github, and manually curated metadata. one build command the build attempts to refresh github and retains the last checked-in repository catalog if the api is unavailable. for a deterministic offline build: the pipeline runs, in dependency order: 1. github discovery and project-profile enrichment…"
+    },
+    {
       "id": "track:grounded-fire:after-the-pulse",
       "type": "track",
       "title": "After The Pulse",

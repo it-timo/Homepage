@@ -28,9 +28,12 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import errno
 import json
+import os
 import re
 import sys
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -110,7 +113,9 @@ def transcribe(audio, samplerate: int, model_name: str, language: str | None):
         audio,
         language=language,
         word_timestamps=True,
-        vad_filter=True,
+        # Silero VAD is tuned for spoken speech and strips out sung vocals
+        # over music (e.g. reducing a 4:48 track to 4 words).
+        vad_filter=False,
     )
     words: list[tuple[str, float, float]] = []
     for segment in segments:
@@ -254,13 +259,53 @@ def promote(album: str, stem: str) -> int:
     if not draft.is_file():
         print(f"ERROR: draft not found: {draft.relative_to(ROOT)}", file=sys.stderr)
         return 1
-    content = draft.read_text(encoding="utf-8")
+    if not dest.parent.is_dir():
+        print(f"ERROR: destination directory not found: {dest.parent.relative_to(ROOT)}", file=sys.stderr)
+        return 1
+    if os.path.lexists(dest):
+        label = "destination must not be a symlink" if dest.is_symlink() else "final lyrics already exist"
+        print(f"ERROR: {label}: {dest.relative_to(ROOT)}", file=sys.stderr)
+        return 1
+    raw = draft.read_text(encoding="utf-8").encode("utf-8")
+    tmp_path: Path | None = None
+    status = 1
     try:
-        with dest.open("x", encoding="utf-8") as output:
-            output.write(content)
+        tmp = tempfile.NamedTemporaryFile(
+            mode="wb", dir=dest.parent, prefix=".promote-", delete=False
+        )
+        tmp_path = Path(tmp.name)
+        with tmp:
+            tmp.write(raw)
+            tmp.flush()
+            os.fchmod(tmp.fileno(), 0o644)
+            os.fsync(tmp.fileno())
+        os.link(tmp_path, dest)
+        status = 0
     except FileExistsError:
         print(f"ERROR: final lyrics already exist: {dest.relative_to(ROOT)}", file=sys.stderr)
-        return 1
+        status = 1
+    except OSError as exc:
+        print(f"ERROR: failed to promote draft: {exc}", file=sys.stderr)
+        status = 1
+    finally:
+        if tmp_path is not None:
+            try:
+                tmp_path.unlink(missing_ok=True)
+            except OSError as exc:
+                print(f"ERROR: failed to remove temporary file {tmp_path.name}: {exc}", file=sys.stderr)
+                status = 1
+    if status != 0:
+        return status
+    try:
+        dir_fd = os.open(dest.parent, os.O_RDONLY)
+        try:
+            os.fsync(dir_fd)
+        finally:
+            os.close(dir_fd)
+    except OSError as exc:
+        if exc.errno not in (errno.EINVAL, errno.EBADF, errno.EACCES):
+            print(f"ERROR: failed to sync directory {dest.parent.relative_to(ROOT)}: {exc}", file=sys.stderr)
+            return 1
     print(f"promoted {draft.relative_to(ROOT)} -> {dest.relative_to(ROOT)}")
     return 0
 
